@@ -1,28 +1,42 @@
 ---
 title: "Can you trust a predicted claim risk?"
 description: "Calibrated claim probabilities on French motor insurance data."
+include-in-header: ../includes/ld/claims-process.html
 ---
 
 ::: {.prose}
 ## Question
 
-Which policies will produce a claim, which filed claims deserve a closer look, and how much will they cost?
+Which policies will produce a claim, how reliable is the predicted probability, and how much will a claim cost?
 
 ## Approach
 
-The project uses the public freMTPL2 data: 678\'013 policies and 26\'639 claim records. It covers claim classification, fraud triage, claim frequency, severity and reserves. Calibration used a held-out split, which also controlled early stopping. The calibrated results come from separate test policies.
+The project uses the public freMTPL2 data: 678\'013 French motor policies and 26\'639 claim records. About 5% of policies have a claim.
 
-## Result
+- **Ranking:** logistic regression, random forest and CatBoost predict which policies will have a claim.
+- **Calibration:** four methods turn the scores into probabilities. They use a held-out split, which also controlled early stopping. The calibrated results come from separate test policies.
+- **Cost, fraud and reserves:** further models cover claim frequency, severity, reserves and fraud triage.
 
-CatBoost ranked policies best, with a ROC-AUC of 0.708 against 0.642 for logistic regression. Its raw probabilities were far too high. Beta calibration cut the expected calibration error from 0.384 to 0.0005 and left the ranking unchanged.
+## Results
+
+CatBoost ranked policies best, with a ROC-AUC of 0.708 against 0.642 for logistic regression. Its raw probabilities were far too high, because the model was trained to give rare claims more weight. Beta calibration cut the expected calibration error from 0.384 to 0.0005 and left the ranking unchanged.
 
 ![Beta calibration moves the scores onto the diagonal. The last point after calibration rests on few policies.](/images/claims-calibration.png){fig-alt="Reliability diagram. Before calibration, observed claim rates stay far below the predicted probabilities. After beta calibration, they follow the diagonal up to about 0.35."}
 
+After calibration, the prediction can be read as a claim rate. The tenth of policies with the highest predicted risk produced 30% of all policies with a claim.
+
+{{< include /includes/chart-claims-deciles.html >}}
+
+Claim cost is a different story. The available features say little about how expensive a claim will be.
+
+{{< include /includes/chart-claims-severity.html >}}
+
 ## Limits
 
-- The data has no confirmed fraud labels. The fraud model learns proxies built from claim size and driver profile.
-- The cost models are weak. Boosting does not beat a Gamma GLM on claim severity in the notebook, and predicted loss cost is 1.59 times the actual.
 - A ROC-AUC of about 0.71 separates policies only moderately. The value lies in reliable probabilities, not in picking out single claims.
+- The data has no dates. With the policy number as a rough stand-in for time, the ROC-AUC on later policies averages 0.65.
+- The cost models are not ready for pricing. The predicted loss cost is 1.59 times the actual.
+- The data has no confirmed fraud labels. The fraud model learns proxies built from claim size and driver profile.
 
 [View the code](https://github.com/viv-analytics/portfolio__ml_claims_process){.go}
 :::

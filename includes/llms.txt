@@ -1,0 +1,22 @@
+# v|v analytics
+
+> Portfolio of data science projects that test what the numbers really say, and data engineering projects on Databricks that deliver checked data. Every data science project links to its code and states its limits.
+
+All data is public or synthetic. Figures on synthetic data are marked as such and say nothing about a real company.
+
+## Data science
+
+- [Does a 401(k) plan build wealth?](https://viv-analytics.com/projects/causal-inference.llms.md): Causal inference in Python. Estimated gain $11'238 (Double ML with Lasso), against a raw gap of $27'372.
+- [Does steering claims to partners save money?](https://viv-analytics.com/projects/claims-networks.llms.md): Causal inference in R on synthetic motor claims. Repair cost falls by an estimated 6.0%, against 44.2% in the raw comparison.
+- [Can you trust a predicted claim risk?](https://viv-analytics.com/projects/claims-process.llms.md): Probability calibration in Python on French motor insurance data. Calibration error falls from 0.384 to 0.0005.
+- [Which customers will leave?](https://viv-analytics.com/projects/churn.llms.md): Churn prediction in Python with CatBoost and XGBoost. Best PR-AUC 0.983, against 0.679 for logistic regression.
+
+## Data engineering
+
+- [How punctual is Swiss public transport?](https://viv-analytics.com/projects/public-transport.llms.md): Daily Databricks pipeline on Swiss open data with Auto Loader, Lakeflow, Unity Catalog, quality gates, a metric view and Genie. 85.0% of 144 million arrivals were less than 3 minutes late, but only 68% between 5 and 6 pm (24 October to late December 2026). In progress, code not public yet.
+- [How do Swiss parliamentary groups vote?](https://viv-analytics.com/index.llms.md): Databricks pipeline on votes, speeches and business items. In progress, results to follow.
+
+## Optional
+
+- [Project overview](https://viv-analytics.com/projects/index.llms.md)
+- [GitHub](https://github.com/viv-analytics)

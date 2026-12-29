@@ -15,6 +15,8 @@ In Positron, open `index.qmd` and select **Preview**. No R or Python packages ar
 | Path | Content |
 |---|---|
 | `index.qmd`, `includes/hero.html`, `includes/_cards.md`, `includes/_teaser.md` | Home page, data science cards and data engineering teasers |
+| `charts/build.py` | Writes the charts of the project pages to `includes/` |
+| `robots.txt`, `includes/llms.txt`, `includes/ld/` | Crawler rules, index for AI assistants and structured data. Update the figures here when a project page changes |
 | `projects/*.qmd` | One page per project |
 | `theme.scss`, `fonts/` | Colours, layout and self-hosted fonts |
 | `images/` | Project charts and favicon |

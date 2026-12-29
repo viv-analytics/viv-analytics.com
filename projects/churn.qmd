@@ -1,6 +1,7 @@
 ---
 title: "Which customers will leave?"
 description: "Calibrated and explainable churn prediction for e-commerce."
+include-in-header: ../includes/ld/churn.html
 ---
 
 ::: {.prose}
@@ -8,18 +9,29 @@ description: "Calibrated and explainable churn prediction for e-commerce."
 
 Which customers are likely to leave, and what drives the prediction?
 
+{{< include /includes/chart-churn-tenure.html >}}
+
 ## Approach
 
-The public Kaggle dataset has 5\'630 customers, of whom 16.8% churned. Logistic regression, random forest, XGBoost and CatBoost share one pipeline. Training, calibration and testing use separate data.
+The public Kaggle dataset has 5\'630 customers of an online shop, of whom 16.8% left.
 
-## Result
+- **Models:** logistic regression, random forest, XGBoost and CatBoost share one pipeline, so the comparison is fair.
+- **Data split:** 70% for training, 10% for calibration and 20% for testing.
+- **Metric:** PR-AUC, because few customers leave and a high score requires finding them without many false alarms.
 
-CatBoost and XGBoost both reached a PR-AUC of 0.983 on the test set, against 0.679 for logistic regression. At the chosen threshold, precision is 0.97 and recall 0.96. Tenure and recent complaints matter most.
+## Results
+
+CatBoost and XGBoost reached a PR-AUC of 0.983 and 0.982 on the test set, against 0.679 for logistic regression. The risk drops sharply after the first months, and a straight-line model cannot follow that step.
+
+{{< include /includes/chart-churn-models.html >}}
+
+At the chosen threshold, CatBoost finds 96% of the customers who left, and 97% of its warnings are right. Tenure and recent complaints matter most.
 
 ![Short tenure and a recent complaint push predictions towards churn.](/images/churn-shap.png){fig-alt="SHAP beeswarm plot for CatBoost. Tenure and recent complaints have the widest spread, followed by number of addresses, city tier and days since last order."}
 
 ## Limits
 
+- The dataset contains 556 repeated customer records, and 193 of the 1\'126 test customers have an exact copy in the training or calibration data. The CatBoost score holds without them (0.984). In five-fold cross-validation with all copies removed, it averages 0.975.
 - The dataset is small and public. Scores this high would need checking on new customers before use.
 - SHAP values explain the model. They do not show what would happen if the business changed something.
 

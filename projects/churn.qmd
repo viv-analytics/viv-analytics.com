@@ -23,6 +23,8 @@ The public Kaggle dataset has 5\'630 customers of an online shop, of whom 16.8% 
 - **Data split:** 70% for training, 10% for calibration and 20% for testing.
 - **Metric:** PR-AUC, because few customers leave and a high score requires finding them without many false alarms.
 
+{{< include /includes/diagram-churn.html >}}
+
 ## Results
 
 CatBoost and XGBoost reached a PR-AUC of 0.983 and 0.982 on the test set, against 0.679 for logistic regression. The risk drops sharply after the first months, and a straight-line model cannot follow that step.

@@ -21,6 +21,8 @@ The project uses the public freMTPL2 data: 678\'013 French motor policies and 26
 - **Calibration:** four methods turn the scores into probabilities. They use a held-out split, which also controlled early stopping. The calibrated results come from separate test policies.
 - **Cost, fraud and reserves:** further models cover claim frequency, severity, reserves and fraud triage.
 
+{{< include /includes/diagram-claims.html >}}
+
 ## Results
 
 CatBoost ranked policies best, with a ROC-AUC of 0.708 against 0.642 for logistic regression. Its raw probabilities were far too high, because the model was trained to give rare claims more weight. Beta calibration cut the expected calibration error from 0.384 to 0.0005 and left the ranking unchanged.

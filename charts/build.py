@@ -315,6 +315,68 @@ tiers = "".join(
     '<p class="sub">Raw files and rows are kept, so an error can be traced back to its source</p>'
     f'<ol class="tiers">{tiers}</ol></figure>\n', encoding="utf-8")
 
+# Approach diagrams of the data science projects: stages from left to right, stacked on phones ----
+def approach(name, title, sub, stages):
+    """stages: list of stages, each a list of (tag, heading, text, class) boxes that run side by side."""
+    items = "".join(
+        "<li>" + "".join(f'<div class="step {cls}"><span class="tag">{tag}</span><h4>{head}</h4><p>{text}</p></div>'
+                         for tag, head, text, cls in stage) + "</li>" for stage in stages)
+    (ROOT / "includes" / f"diagram-{name}.html").write_text(
+        f'<figure class="chart diagram"><h3>{title}</h3><p class="sub">{sub}</p>'
+        f'<ol class="stages">{items}</ol></figure>\n', encoding="utf-8")
+
+
+approach("401k", "Three routes to one question",
+         "Each route rests on different assumptions, so agreement between them adds confidence", [
+             [("Data", "9'915 households", "Plan, savings, income and family", "")],
+             [("Baseline", "Raw comparison", "Mixes the plan with income", "raw")],
+             [("Route 1", "Compare like with like", "Regression, matching, weighting", ""),
+              ("Route 2", "Model both sides", "Doubly robust, Double ML", "focal"),
+              ("Route 3", "Use an instrument", "Does the employer offer a plan?", "")],
+             [("Stress test", "Look for weak spots", "Could a hidden factor explain the effect?", "")]])
+approach("networks", "Methods tested against a known truth",
+         "The simulation knows the real effects, so every estimate can be checked", [
+             [("Simulation", "10'000 claims", "60 partners with built-in effects", "")],
+             [("Partners", "Expected cost", "Gamma regression for the claim mix", ""),
+              ("Steering", "Who is steered?", "Model of steering and model of cost", "")],
+             [("Partners", "Adjusted ratio", "Partial pooling for small partners", ""),
+              ("Steering", "Adjusted effect", "Doubly robust, causal forest", "")],
+             [("Check", "Compare with the truth", "Do the estimates match the built-in effects?", "focal")]])
+approach("claims", "How a score becomes a probability",
+         "Calibration and testing use policies that the model was not trained on", [
+             [("Data", "678'013 policies", "About 5% have a claim", "")],
+             [("Rank", "Three models", "Logistic regression, random forest, CatBoost", "")],
+             [("Calibrate", "Four methods", "Turn scores into claim rates on a held-out split", "focal")],
+             [("Test", "135'603 policies", "Do predicted and actual rates agree?", "")]])
+approach("churn", "Three data splits, one fair comparison",
+         "All four models use the same split. Repeated records weaken the separation, see Limits", [
+             [("Data", "5'630 customers", "16.8% of them left", "")],
+             [("70%: train", "Four models", "One shared pipeline, tuned with cross-validation", "")],
+             [("10%: calibrate", "Adjust the scores", "Beta or sigmoid calibration", "")],
+             [("20%: test", "Score and explain", "PR-AUC, threshold and SHAP values", "focal")]])
+
+
+# Mini charts for the home page cards ---------------------------------------------------------
+def mini(name, rows, top, caption=""):
+    body = "".join(f'<div class="{cls}"><span>{label}</span><u style="width:{max(100 * v / top, .8):.1f}%"></u><em>{text}</em></div>'
+                   for label, v, text, cls in rows)
+    (ROOT / "includes" / f"chart-mini-{name}.html").write_text((f'<p class="l mini">{caption}</p>' if caption else "") + f'<div class="bars mini">{body}</div>\n', encoding="utf-8")
+
+
+mini("401k", [("Raw gap", 27372, usd(27372), "x"), ("Adjusted", 11238, usd(11238), "")], 27372)
+mini("steering", [("Raw saving", 44.2, "44.2%", "x"), ("Adjusted", 6.0, "6.0%", "")], 44.2)
+mini("claims", [("Before", 38.4, "38 points", "x"), ("Calibrated", .05, "0.05 points", "")], 38.4)
+mini("churn", [("Complained", 72.9, "72.9%", ""), ("No complaint", 39.4, "39.4%", "g")], 72.9,
+     "Share of new customers who left")
+
+shown = {t: rate(h for h in hours if h[1] == t) for t in range(5, 24)}
+low = min(shown, key=shown.get)
+(ROOT / "includes" / "chart-mini-hours.html").write_text(
+    '<div class="mini"><p class="l">Share of arrivals on time, by hour of the day</p>'
+    '<div class="hours" role="img" aria-label="' + f"Lowest at {low}:00 with {shown[low]:.0f}%, highest at {max(shown, key=shown.get)}:00 with {max(shown.values()):.0f}%" + '">'
+    + "".join(f'<i class="{"low" if h == low else ""}" style="height:{v:.0f}%"><b>{f"{v:.0f}%" if h in (5, low, 23) else ""}</b><small>{h}</small></i>'
+              for h, v in shown.items()) + "</div></div>\n", encoding="utf-8")
+
 # Mark the files as raw HTML, otherwise Quarto turns the ' in 12'283 into a curly quote ----
 for path in [*(ROOT / "includes").glob("chart-*.html"), *(ROOT / "includes").glob("diagram-*.html")]:
     text = path.read_text(encoding="utf-8")

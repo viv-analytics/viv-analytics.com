@@ -1,4 +1,4 @@
-# v|v analytics
+# viv analytics
 
 > Portfolio of data science projects that test what the numbers really say, and data engineering projects on Databricks that deliver checked data. Every data science project links to its code and states its limits.
 

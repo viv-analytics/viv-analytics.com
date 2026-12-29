@@ -2,11 +2,11 @@ project:
   type: website
   output-dir: _site
   render: ["*.qmd", "projects/*.qmd"]
-  resources: ["fonts/*"]
+  resources: ["fonts/*", "images/apple-touch-icon.png"]
   post-render: includes/llms.lua
 
 website:
-  title: "v|v analytics"
+  title: "viv analytics"
   description: "Data science projects that test what the numbers really say, and data engineering projects on Databricks that deliver checked data."
   site-url: https://viv-analytics.com
   favicon: images/logo.svg
@@ -17,6 +17,8 @@ website:
   twitter-card: true
   search: false
   navbar:
+    logo: images/logo.svg
+    logo-alt: "viv analytics logo"
     left: []
     right:
       - {text: Data science, href: "index.qmd#data-science"}
@@ -33,3 +35,5 @@ format:
     anchor-sections: false
     page-layout: full
     canonical-url: true
+    include-in-header:
+      - text: '<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">'

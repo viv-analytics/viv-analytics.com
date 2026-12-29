@@ -2,37 +2,37 @@
 ::: {.p}
 ### [Does a 401(k) plan build wealth?](/projects/causal-inference.qmd)
 
-People with a plan hold far more wealth, but they also earn more. Eight estimates separate the two.
+[Probably, but by less than half of what the raw data suggests.]{.a}
 
-[[\$27\'372]{.was} \$11\'238]{.n}
+[\$11\'238]{.n}
 
-[Raw gap in net financial assets, and the Double ML estimate]{.l}
+[estimated gain in net financial assets. The raw gap is \$27\'372, largely because people with a plan also earn more.]{.l}
 :::
 ::: {.p}
 ### [Does steering claims to partners save money?](/projects/claims-networks.qmd)
 
-Steered claims look much cheaper, mostly because they are smaller claims. Built in R on synthetic data with a known answer.
+[Yes, but only a little.]{.a}
 
-[[44.2%]{.was} 6.0%]{.n}
+[6.0%]{.n}
 
-[Raw cost difference, and the estimate after adjustment]{.l}
+[lower repair cost in synthetic data. The raw data suggests 44%, because steered claims are mostly smaller ones.]{.l}
 :::
 ::: {.p}
 ### [Can you trust a predicted claim risk?](/projects/claims-process.qmd)
 
-A model can rank policies well and still predict far too many claims. Calibration corrects that on 678\'013 French motor policies.
+[Only after calibration.]{.a}
 
-[[0.384]{.was} 0.0005]{.n}
+[0.05 points]{.n}
 
-[Expected calibration error, before and after beta calibration]{.l}
+[average gap between predicted and actual claim rate, in percentage points. Before calibration it was 38.]{.l}
 :::
 ::: {.p}
 ### [Which customers will leave?](/projects/churn.qmd)
 
-Four models compete on the same e-commerce customers. SHAP shows what drives each prediction.
+[Mostly new customers and those with a recent complaint.]{.a}
 
-[[0.679]{.was} 0.983]{.n}
+[96%]{.n}
 
-[PR-AUC on the test set, logistic regression and CatBoost]{.l}
+[of leaving customers were found in the test data. Of all customers flagged, 97% really left.]{.l}
 :::
 ::::::

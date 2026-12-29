@@ -1,18 +1,18 @@
 ---
 title: "Projects"
-description: "Four data science projects with code, results and limits, and two data engineering projects in progress."
+description: "Four data science projects with code, results and limits, and two data engineering projects on Databricks in progress."
 ---
 
 ::::: {.band}
-## Data science {.kind}
+## Data science {#data-science .kind}
 
-Which answer does the data support, and how sure is it?
+What do the numbers really say? Four projects with code, uncertainty and limits.
 
 {{< include /includes/_cards.md >}}
 
-## Data engineering {.kind}
+## Data engineering on Databricks {#data-engineering .kind}
 
-Can the same answer be produced every day, from data that has been checked?
+How does reliable data arrive every day? Two pipelines on Swiss open data, built the same way and deployed with GitHub Actions.
 
 {{< include /includes/_teaser.md >}}
 :::::

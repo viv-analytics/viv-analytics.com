@@ -6,11 +6,11 @@ project:
 
 website:
   title: "v|v analytics"
-  description: "Data science and data engineering projects that check the first number, with code, uncertainty and limits."
+  description: "Data science projects that test what the numbers really say, and data engineering projects on Databricks that deliver checked data."
   site-url: https://viv-analytics.com
   favicon: images/logo.svg
   image: images/social.png
-  image-alt: "The first number is often wrong. Raw and adjusted estimates from two projects."
+  image-alt: "From raw data to answers you can check. Data science and data engineering."
   open-graph: true
   twitter-card: true
   search: false

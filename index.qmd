@@ -1,0 +1,12 @@
+---
+body-classes: home
+pagetitle: "v|v Analytics: data science projects"
+description: "Four public data science projects: insurance claims, causal inference, partner benchmarking and churn."
+include-in-header: includes/head-home.html
+---
+
+{{< include includes/hero.html >}}
+
+::::: {.band}
+{{< include includes/_cards.md >}}
+:::::

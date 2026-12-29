@@ -1,0 +1,29 @@
+---
+title: "Does a 401(k) plan build wealth?"
+description: "Causal inference on a retirement savings programme."
+---
+
+::: {.prose}
+## Question
+
+People with a 401(k) plan hold more wealth. Does the plan cause that, or do good savers simply enrol?
+
+## Approach
+
+The data covers 9\'915 US households from the Survey of Income and Program Participation. The project compares naive regression with matching, weighting, doubly robust estimation and Double ML. It then checks the answer with employer eligibility as an instrument.
+
+## Result
+
+The unadjusted effect is $27\'372. Methods that adjust for who enrols put it between about $9\'400 and $13\'200, with $12\'283 from the doubly robust estimate. The instrument gives $7\'327, for people who join because their employer offers a plan.
+
+{{< include /includes/chart-401k-page.html >}}
+
+## Limits
+
+- Matching, weighting and Double ML assume that all important confounders were measured.
+- The instrument relies on eligibility affecting wealth only through participation.
+- The intervals are wide and overlap, so the methods agree on direction and rough size, not on an exact figure. Double ML with boosted trees gives a higher $15\'558.
+- The causal forest is best read as exploratory. Its average is $11\'247, with an interval that includes zero.
+
+[View the code](https://github.com/viv-analytics/portfolio__ml_causal_inference){.go}
+:::

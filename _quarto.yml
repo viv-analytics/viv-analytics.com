@@ -1,0 +1,31 @@
+project:
+  type: website
+  output-dir: _site
+  render: ["*.qmd", "projects/*.qmd"]
+  resources: ["fonts/*"]
+
+website:
+  title: "v|v analytics"
+  description: "Public data science projects in causal inference, calibration and insurance analytics."
+  site-url: https://viv-analytics.com
+  favicon: images/logo.svg
+  open-graph: true
+  search: false
+  navbar:
+    left: []
+    right:
+      - {text: Projects, href: projects/index.qmd}
+      - {text: GitHub, href: "https://github.com/viv-analytics"}
+      - {text: LinkedIn, href: "https://www.linkedin.com/in/vivian-r-steiger/"}
+  page-footer:
+    left: "Projects use public or synthetic data."
+    right: "[GitHub](https://github.com/viv-analytics) &nbsp; [LinkedIn](https://www.linkedin.com/in/vivian-r-steiger/)"
+
+lang: en-GB
+format:
+  html:
+    theme: [cosmo, theme.scss]
+    css: fonts/fonts.css
+    toc: false
+    anchor-sections: false
+    page-layout: full

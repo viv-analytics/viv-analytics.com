@@ -1,0 +1,8 @@
+---
+title: "Projects"
+description: "Four public projects with code. Each page gives the question, the approach, the result and the limits."
+---
+
+::::: {.band}
+{{< include /includes/_cards.md >}}
+:::::

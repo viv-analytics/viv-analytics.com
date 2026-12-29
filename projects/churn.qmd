@@ -1,0 +1,27 @@
+---
+title: "Which customers will leave?"
+description: "Calibrated and explainable churn prediction for e-commerce."
+---
+
+::: {.prose}
+## Question
+
+Which customers are likely to leave, and what drives the prediction?
+
+## Approach
+
+The public Kaggle dataset has 5\'630 customers, of whom 16.8% churned. Logistic regression, random forest, XGBoost and CatBoost share one pipeline. Training, calibration and testing use separate data.
+
+## Result
+
+CatBoost and XGBoost both reached a PR-AUC of 0.983 on the test set, against 0.679 for logistic regression. At the chosen threshold, precision is 0.97 and recall 0.96. Tenure and recent complaints matter most.
+
+![Short tenure and a recent complaint push predictions towards churn.](/images/churn-shap.png){fig-alt="SHAP beeswarm plot for CatBoost. Tenure and recent complaints have the widest spread, followed by number of addresses, city tier and days since last order."}
+
+## Limits
+
+- The dataset is small and public. Scores this high would need checking on new customers before use.
+- SHAP values explain the model. They do not show what would happen if the business changed something.
+
+[View the code](https://github.com/viv-analytics/portfolio__ml_analysis_churn){.go}
+:::

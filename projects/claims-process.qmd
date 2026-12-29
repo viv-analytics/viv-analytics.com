@@ -10,11 +10,11 @@ Which policies will produce a claim, which filed claims deserve a closer look, a
 
 ## Approach
 
-The project uses the public freMTPL2 data: 678\'013 policies and 26\'639 claim records. It covers claim classification, fraud triage, claim frequency, severity and reserves. Calibration was fitted on its own data split and evaluated on untouched test policies.
+The project uses the public freMTPL2 data: 678\'013 policies and 26\'639 claim records. It covers claim classification, fraud triage, claim frequency, severity and reserves. Calibration used a held-out split, which also controlled early stopping. The calibrated results come from separate test policies.
 
 ## Result
 
-CatBoost ranked policies best, with a ROC-AUC of 0.709 against 0.642 for logistic regression. Its raw probabilities were far too high. Beta calibration cut the expected calibration error from 0.377 to 0.0006 and left the ranking unchanged.
+CatBoost ranked policies best, with a ROC-AUC of 0.708 against 0.642 for logistic regression. Its raw probabilities were far too high. Beta calibration cut the expected calibration error from 0.384 to 0.0005 and left the ranking unchanged.
 
 ![Beta calibration moves the scores onto the diagonal. The last point after calibration rests on few policies.](/images/claims-calibration.png){fig-alt="Reliability diagram. Before calibration, observed claim rates stay far below the predicted probabilities. After beta calibration, they follow the diagonal up to about 0.35."}
 

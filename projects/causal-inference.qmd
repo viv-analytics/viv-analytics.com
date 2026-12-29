@@ -14,7 +14,7 @@ The data covers 9\'915 US households from the Survey of Income and Program Parti
 
 ## Result
 
-The unadjusted effect is $27\'372. Methods that adjust for who enrols put it between about $9\'400 and $13\'200, with $12\'283 from the doubly robust estimate. The instrument gives $7\'327, for people who join because their employer offers a plan.
+The unadjusted effect is $27\'372. Methods that adjust for who enrols put it between about $9\'400 and $13\'200, with $11\'238 from Double ML with Lasso. The instrument gives $7\'327, for people who join because their employer offers a plan.
 
 {{< include /includes/chart-401k-page.html >}}
 

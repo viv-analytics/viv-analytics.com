@@ -138,3 +138,22 @@ chart("churn-models", "Tree models clearly beat logistic regression",
       "PR-AUC on 1'126 test customers, higher is better",
       "".join(row(n, '<span class="limit" style="left:16.9%"></span> ' + bar(v, 1), f"{v:.3f}") for n, v in models),
       "PR-AUC summarises precision and recall for the customers who left. The dashed line marks 0.169, the score of random guessing.")
+
+# Public transport (data engineering). Figures: measured runs of the pipeline, see the page for dates.
+match = [("All 9 digits", 19.0, "grey"), ("First 7 digits", 99.3, "")]
+chart("transport-match", "Shorter stop numbers made the join work",
+      "Share of stop events that found their stop in the official register",
+      "".join(row(n, bar(v, 100), pct(v, 0) if v < 90 else pct(v), c) for n, v, c in match),
+      "2.6 million stop events of 30 November 2026.")
+
+growth = [("10 December", 50.0), ("11 December", 74.6), ("12 December", 100.3), ("13 December", 119.2), ("16 December", 126.0)]
+chart("transport-growth", "The history was loaded in four daily batches",
+      "Stop events in production, in millions",
+      "".join(row(n, bar(v, 135), f"{v:.1f}") for n, v in growth),
+      "Batches keep each run within the daily quota of the free workspace. Since then, one new day arrives per run. All dates are in 2026.")
+
+first = [("Metro", 96.3), ("Bus", 86.1), ("Sunday", 90.5), ("Monday", 84.7)]
+chart("transport-first", "Metro beats bus, and Sunday beats Monday",
+      "Share of arrivals less than 3 minutes late",
+      "".join(row(n, bar(v, 100), pct(v), "gap" if n == "Sunday" else "") for n, v in first),
+      "Two days only, 29 and 30 November 2026, so read this as a first look.")

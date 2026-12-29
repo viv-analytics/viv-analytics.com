@@ -1,0 +1,58 @@
+---
+title: "How punctual is Swiss public transport?"
+description: "A daily Databricks pipeline on Swiss open data."
+body-classes: eng
+include-in-header: ../includes/ld/public-transport.html
+---
+
+::: {.prose}
+## Question
+
+Every day, Swiss transport companies publish planned and actual times for buses, trams and trains at every stop. How punctual are they, and how do 2.4 million new rows a day become a figure people can trust?
+
+## Approach
+
+A scheduled Databricks job runs every morning, after the source has published the previous day. Each step hands over to the next only when it has succeeded.
+
+```{=html}
+<ol class="tiers">
+<li><b>Landing</b> <span>Download new day files and the official register of stops and operators.</span></li>
+<li><b>Bronze</b> <span>Auto Loader stores every raw row with its source file.</span></li>
+<li><b>Silver</b> <span>A Lakeflow pipeline sets types and calculates delays. Rows without a day, trip or stop go to quarantine. Register changes are kept as history.</span></li>
+<li><b>Gold</b> <span>A star schema joins each event to the stop as it was valid on that day.</span></li>
+<li><b>Quality gate</b> <span>If more than 0.1% of rows break a rule, or yesterday is missing, the metrics and the dashboard are not updated.</span></li>
+<li><b>Metrics</b> <span>One metric view defines "on time" once, for the dashboard, for SQL and for questions in plain language with Genie.</span></li>
+</ol>
+```
+
+Three design choices matter most:
+
+- **History stays correct.** Stops get renamed or moved. The join uses the dates on which a stop version was really valid, so late corrections also reach old data.
+- **Daily runs stay small.** The main table is refreshed incrementally. A new day takes about one minute, a full rebuild of 117 million rows about three and a half.
+- **Everything is code.** Tables, access rules, quality checks, dashboard and Genie space are versioned, covered by more than 100 automated tests and deployed with GitHub Actions.
+
+## Results
+
+**A trusted join.** The daily files identify stops by platform, the register by station. Joined directly, only 19% of events matched. Using the station part of the number fixed it.
+
+{{< include /includes/chart-transport-match.html >}}
+
+**A growing history.** The source keeps only about 50 daily files. The pipeline loaded 50 days in batches and adds every new day, so data goes back to 24 October 2026.
+
+{{< include /includes/chart-transport-growth.html >}}
+
+**A first answer.** From 26 November to 9 December 2026, 83.8% of 30.8 million measured arrivals were less than 3 minutes late. Of 1.9 million trips, 6.6% started on time and still arrived at least 3 minutes late.
+
+{{< include /includes/chart-transport-first.html >}}
+
+**Reliable answers in plain language.** Genie turns questions in English or German into SQL. A fixed set of 15 test questions checks it. It answered 9 correctly at first, and all 15 after clearer rules and examples.
+
+## Limits
+
+- The punctuality figures come from short samples in November and December. They do not describe a whole year.
+- Some actual times are forecasts reported by the operator, not measurements at the stop.
+- Every arrival counts the same, whether the vehicle is full or empty. The figures describe vehicles, not passengers.
+- The project runs on the free edition of Databricks, with limited daily computing time. It is a demonstration, not a service with guaranteed availability.
+
+[In progress, code not public yet. Data: [opentransportdata.swiss](https://opentransportdata.swiss)]{.note}
+:::

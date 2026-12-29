@@ -3,8 +3,8 @@
 ```
 
 :::::: {.projects}
-::: {.p .soon}
-### How punctual is Swiss public transport?
+::: {.p .soon .open}
+### [How punctual is Swiss public transport?](/projects/public-transport.qmd)
 
 [Five out of six arrivals are on time.]{.a}
 

@@ -38,6 +38,7 @@ main > header { padding: clamp(32px, 6vw, 64px) $pad 0; margin: 0 !important; ma
   p { font-size: .95rem; margin: 0 0 .9rem; }
   .n { font-weight: 600; font-size: clamp(1.9rem, 3.6vw, 2.6rem); line-height: 1.1; color: $number; font-variant-numeric: tabular-nums; }
   p:has(> .n) { margin: auto 0 .3rem; } .l { color: $muted; font-size: .88rem; } p:has(> .l) { margin: 0; } }
+.p.open:hover { background: lighten($card, 4%); } .p.open a:not([href*="://"]):hover { color: $teal; } .p.open .l a { position: relative; z-index: 1; }
 h2.kind { font-size: clamp(2rem, 4.6vw, 3rem); line-height: 1.1; border: 0; padding: 0; margin: 0 0 .5rem; color: $violet; + p { font-size: 1.08rem; color: $text; margin: 0 0 28px; max-width: 64ch; } }
 .flow { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 0; padding: 0; margin: 0 0 20px; font-size: .92rem; li { border: 1px solid $teal; border-radius: 8px; padding: 7px 13px; } li + li { margin-left: 26px; position: relative; &::before { content: ""; position: absolute; left: -22px; top: 50%; width: 16px; height: 2px; background: $teal; } } }
 .p .a { color: $text; font-weight: 600; font-size: 1.02rem; }
@@ -62,10 +63,14 @@ h2.kind { font-size: clamp(2rem, 4.6vw, 3rem); line-height: 1.1; border: 0; padd
     .k-ring::before { background: transparent; border: 2.5px solid $text; } .k-bar::before { border-radius: 3px; } .k-grey::before { background: $grey; } }
   svg { display: block; width: 100%; max-width: 560px; margin: 0 auto; } text { fill: $muted; font-size: 14px; } circle { fill: $violet; stroke: $card; stroke-width: 1.5; } .grid { stroke: $line; } .diag { stroke: $text; stroke-width: 1.5; stroke-dasharray: 5 4; } }
 .chart.w .r { grid-template-columns: 8.4rem minmax(0, 1fr) 6.6rem; }
+.r.gap { margin-top: 14px; }
+.tiers { list-style: none; padding: 0; margin: 1.2rem 0 1.6rem; li { position: relative; background: $card; border-left: 3px solid $teal; border-radius: 0 10px 10px 0; padding: 12px 18px; display: grid; grid-template-columns: 7.4rem minmax(0, 1fr); gap: 4px 16px; } li + li { margin-top: 8px; } b { color: $teal; font-weight: 600; } }
+.note { color: $muted; font-size: .92rem; }
+.eng { .prose h2 { color: $teal; } .chart .b { background: $teal; } .chart .grey .b { background: $grey; } a:not(.navbar a) { color: $teal; } }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 figcaption { color: $muted !important; font-size: .88rem; }
 @media (max-width: 860px) { .projects { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 1060px) { .flow { flex-direction: column; align-items: flex-start; gap: 16px; li + li { margin-left: 0; &::before { left: 20px; top: -14px; width: 2px; height: 10px; } } } }
-@media (max-width: 480px) { .chart .r, .bars div { grid-template-columns: 6.9rem minmax(0, 1fr) 4.1rem !important; gap: 8px; font-size: .82rem !important; } .chart.w .r { grid-template-columns: 6.4rem minmax(0, 1fr) 5.4rem !important; } }
+@media (max-width: 480px) { .tiers li { grid-template-columns: minmax(0, 1fr); } .chart .r, .bars div { grid-template-columns: 6.9rem minmax(0, 1fr) 4.1rem !important; gap: 8px; font-size: .82rem !important; } .chart.w .r { grid-template-columns: 6.4rem minmax(0, 1fr) 5.4rem !important; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 body.home main > header { display: none; }

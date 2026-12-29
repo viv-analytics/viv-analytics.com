@@ -1,5 +1,5 @@
 ```{=html}
-<ol class="flow" aria-label="How both pipelines work on Databricks"><li>Open data</li><li>Auto Loader</li><li>Lakeflow pipeline</li><li>Unity Catalog</li><li>Metric view</li><li>AI/BI dashboard and Genie</li></ol>
+<ol class="flow" aria-label="How the pipelines work on Databricks"><li>Open data</li><li>Auto Loader</li><li>Lakeflow pipeline</li><li>Unity Catalog</li><li>Metric view</li><li>AI/BI dashboard and Genie</li></ol>
 ```
 
 :::::: {.projects}

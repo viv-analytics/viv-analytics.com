@@ -56,7 +56,6 @@ h2.kind { font-size: clamp(2rem, 4.6vw, 3rem); line-height: 1.1; border: 0; padd
   .v { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; } .bad .c, .bad .d { background: $coral; } .bad .v { color: $coral; }
   .truth { color: $muted; .d { background: $card; border: 3px solid $text; } } }
 figcaption { color: $muted !important; font-size: .88rem; }
-.nav-footer { border: 0 !important; min-height: 0 !important; padding: 26px $pad !important; font-size: .9rem; a { color: $text !important; } }
 @media (max-width: 860px) { .projects { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 1060px) { .flow { flex-direction: column; align-items: flex-start; gap: 16px; li + li { margin-left: 0; &::before { left: 20px; top: -14px; width: 2px; height: 10px; } } } }
 @media (max-width: 480px) { .chart .r, .bars div { grid-template-columns: 6.9rem minmax(0, 1fr) 4.1rem !important; gap: 8px; font-size: .82rem !important; } }

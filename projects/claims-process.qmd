@@ -1,6 +1,7 @@
 ---
 title: "Can you trust a predicted claim risk?"
 description: "Calibrated claim probabilities on French motor insurance data."
+include-in-header: ../includes/ld/claims-process.html
 ---
 
 ::: {.prose}

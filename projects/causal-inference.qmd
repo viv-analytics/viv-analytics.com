@@ -1,6 +1,7 @@
 ---
 title: "Does a 401(k) plan build wealth?"
 description: "Causal inference on a retirement savings programme."
+include-in-header: ../includes/ld/causal-inference.html
 ---
 
 ::: {.prose}

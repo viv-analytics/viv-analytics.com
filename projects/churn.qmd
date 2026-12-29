@@ -1,6 +1,7 @@
 ---
 title: "Which customers will leave?"
 description: "Calibrated and explainable churn prediction for e-commerce."
+include-in-header: ../includes/ld/churn.html
 ---
 
 ::: {.prose}

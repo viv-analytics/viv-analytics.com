@@ -11,9 +11,9 @@ All data is public or synthetic. Figures on synthetic data are marked as such an
 - [Can you trust a predicted claim risk?](https://viv-analytics.com/projects/claims-process.llms.md): Probability calibration in Python on French motor insurance data. Calibration error falls from 0.384 to 0.0005.
 - [Which customers will leave?](https://viv-analytics.com/projects/churn.llms.md): Churn prediction in Python with CatBoost and XGBoost. PR-AUC 0.983, against 0.679 for logistic regression.
 
-## Data engineering on Databricks
+## Data engineering
 
-- [Swiss public transport and parliament pipelines](https://viv-analytics.com/index.llms.md): Daily pipelines on Swiss open data with Auto Loader, Lakeflow, Unity Catalog, metric views and AI/BI dashboards. In progress, code not public yet.
+- [Swiss public transport and parliament pipelines](https://viv-analytics.com/index.llms.md): Daily Databricks pipelines on Swiss open data with Auto Loader, Lakeflow, Unity Catalog, metric views and AI/BI dashboards. In progress, code not public yet.
 
 ## Optional
 

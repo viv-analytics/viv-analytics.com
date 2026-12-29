@@ -10,9 +10,9 @@ What do the numbers really say? Projects with code, uncertainty and limits.
 
 {{< include /includes/_cards.md >}}
 
-## Data engineering on Databricks {#data-engineering .kind}
+## Data engineering {#data-engineering .kind}
 
-How does reliable data arrive every day? Pipelines on Swiss open data, built the same way and deployed with GitHub Actions.
+How does reliable data arrive every day? Databricks pipelines on Swiss open data, built the same way and deployed with GitHub Actions.
 
 {{< include /includes/_teaser.md >}}
 :::::

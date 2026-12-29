@@ -26,4 +26,4 @@ In Positron, open `index.qmd` and select **Preview**. No R or Python packages ar
 
 ## Publishing
 
-The workflow in `.github/workflows/build.yml` only checks that the site builds. Publishing is not set up yet.
+Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/build.yml`). Pull requests are only built.

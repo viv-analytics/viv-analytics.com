@@ -314,3 +314,9 @@ tiers = "".join(
     '<figure class="chart diagram"><h3>What each data tier adds</h3>'
     '<p class="sub">Raw files and rows are kept, so an error can be traced back to its source</p>'
     f'<ol class="tiers">{tiers}</ol></figure>\n', encoding="utf-8")
+
+# Mark the files as raw HTML, otherwise Quarto turns the ' in 12'283 into a curly quote ----
+for path in [*(ROOT / "includes").glob("chart-*.html"), *(ROOT / "includes").glob("diagram-*.html")]:
+    text = path.read_text(encoding="utf-8")
+    if not text.startswith("```"):
+        path.write_text("```{=html}\n" + text.strip() + "\n```\n", encoding="utf-8")

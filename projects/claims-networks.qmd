@@ -5,6 +5,10 @@ include-in-header: ../includes/ld/claims-networks.html
 ---
 
 ::: {.prose}
+:::: {.answer}
+{{< include /includes/answers/_claims-networks.md >}}
+::::
+
 ## Question
 
 Insurers steer claims to partner companies to save money. Which partners are really expensive once claim mix is considered, and does steering lower cost?
@@ -30,11 +34,17 @@ The same idea makes the partner comparison fair. Raw average cost mostly shows w
 
 {{< include /includes/chart-steering-partners.html >}}
 
+## What this means in practice
+
+- **A raw comparison would overstate the savings about seven times,** 44.2% against 6.0%.
+- **Percentages can mislead.** Glass has the highest rate, but 15.9% of an average glass claim is only about CHF 80. For a body claim, 8.6% is about CHF 320.
+- **Judge partners by the adjusted ratio.** Average cost punishes those who take on the difficult claims.
+
 ## Limits
 
 - All data is synthetic. The results say nothing about any real insurer or partner, including my employer.
 - The adjustment works this well because the simulation contains no hidden factors. Real claims would have some.
 - The project's composite partner score does not track true partner cost. The case-mix adjusted cost ratio does.
 
-[View the code](https://github.com/viv-analytics/portfolio__ml_claims_networks){.go}
+[View the code](https://github.com/viv-analytics/portfolio__ml_claims_networks){.go} [Next project: Can you trust a predicted claim risk?](claims-process.qmd){.next}
 :::

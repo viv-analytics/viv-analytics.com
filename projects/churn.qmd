@@ -5,6 +5,10 @@ include-in-header: ../includes/ld/churn.html
 ---
 
 ::: {.prose}
+:::: {.answer}
+{{< include /includes/answers/_churn.md >}}
+::::
+
 ## Question
 
 Which customers are likely to leave, and what drives the prediction?
@@ -29,11 +33,17 @@ At the chosen threshold, CatBoost finds 96% of the customers who left, and 97% o
 
 ![Short tenure and a recent complaint push predictions towards churn.](/images/churn-shap.png){fig-alt="SHAP beeswarm plot for CatBoost. Tenure and recent complaints have the widest spread, followed by number of addresses, city tier and days since last order."}
 
+## What this means in practice
+
+- **Look after new customers who complain.** Up to one month after joining, 72.9% of them left, against 39.4% without a complaint.
+- **Few offers would be wasted.** Only about 3 of 100 warnings concern a customer who would have stayed.
+- **Test the offer separately.** The model finds customers at risk. Only an experiment can show whether an offer keeps them.
+
 ## Limits
 
 - The dataset contains 556 repeated customer records, and 193 of the 1\'126 test customers have an exact copy in the training or calibration data. The CatBoost score holds without them (0.984). In five-fold cross-validation with all copies removed, it averages 0.975.
 - The dataset is small and public. Scores this high would need checking on new customers before use.
 - SHAP values explain the model. They do not show what would happen if the business changed something.
 
-[View the code](https://github.com/viv-analytics/portfolio__ml_analysis_churn){.go}
+[View the code](https://github.com/viv-analytics/portfolio__ml_analysis_churn){.go} [Next project: How punctual is Swiss public transport?](public-transport.qmd){.next}
 :::

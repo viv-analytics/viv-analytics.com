@@ -6,6 +6,10 @@ include-in-header: ../includes/ld/public-transport.html
 ---
 
 ::: {.prose}
+:::: {.answer}
+{{< include /includes/answers/_public-transport.md >}}
+::::
+
 ## Question
 
 Every day, Swiss transport companies publish planned and actual times for buses, trams and trains at every stop. How punctual are they, and how do 2.4 million new rows a day become a figure people can trust?
@@ -57,6 +61,12 @@ Delays also build up on the way. In a sample of 1.9 million trips from 26 Novemb
 
 **Reliable answers in plain language.** Genie turns questions in English or German into SQL. A fixed set of 15 test questions checks it. It answered 9 correctly at first, and all 15 after clearer rules and examples.
 
+## What this means in practice
+
+- **For travellers:** allow extra time for connections between 5 and 6 pm, above all by bus.
+- **For analysts:** "on time" is defined once, so the dashboard, SQL and Genie give the same figure.
+- **For the people who rely on it:** if a day is missing or a check fails, they keep seeing the last checked figures instead of wrong new ones.
+
 ## Limits
 
 - The data covers about two months of autumn and early winter. It does not describe a whole year.
@@ -66,4 +76,6 @@ Delays also build up on the way. In a sample of 1.9 million trips from 26 Novemb
 - The project runs on the free edition of Databricks, with limited daily computing time. It is a demonstration, not a service with guaranteed availability.
 
 [In progress, code not public yet. Data: [opentransportdata.swiss](https://opentransportdata.swiss)]{.note}
+
+[Next project: Does a 401(k) plan build wealth?](causal-inference.qmd){.next}
 :::

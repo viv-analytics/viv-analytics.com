@@ -5,6 +5,10 @@ include-in-header: ../includes/ld/claims-process.html
 ---
 
 ::: {.prose}
+:::: {.answer}
+{{< include /includes/answers/_claims-process.md >}}
+::::
+
 ## Question
 
 Which policies will produce a claim, how reliable is the predicted probability, and how much will a claim cost?
@@ -31,6 +35,12 @@ Claim cost is a different story. The available features say little about how exp
 
 {{< include /includes/chart-claims-severity.html >}}
 
+## What this means in practice
+
+- **Check calibration before using a probability.** The raw model ranked policies just as well, but its probabilities were about 38 percentage points off on average.
+- **Calibrated probabilities can be added up.** Their sum is the number of policies with a claim to expect in a portfolio.
+- **Use the model for risk, not for claim cost.** For cost, a constant guess had a lower average error than every model tested.
+
 ## Limits
 
 - A ROC-AUC of about 0.71 separates policies only moderately. The value lies in reliable probabilities, not in picking out single claims.
@@ -38,5 +48,5 @@ Claim cost is a different story. The available features say little about how exp
 - The cost models are not ready for pricing. The predicted loss cost is 1.59 times the actual.
 - The data has no confirmed fraud labels. The fraud model learns proxies built from claim size and driver profile.
 
-[View the code](https://github.com/viv-analytics/portfolio__ml_claims_process){.go}
+[View the code](https://github.com/viv-analytics/portfolio__ml_claims_process){.go} [Next project: Which customers will leave?](churn.qmd){.next}
 :::

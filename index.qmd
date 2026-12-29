@@ -2,6 +2,7 @@
 body-classes: home
 pagetitle: "v|v analytics: data science and engineering"
 description: "Data science projects that test what the numbers really say, and data engineering projects on Databricks that deliver checked data."
+aliases: [/projects/index.html]
 include-in-header: includes/ld/home.html
 ---
 

@@ -7,15 +7,30 @@ include-in-header: ../includes/ld/causal-inference.html
 ::: {.prose}
 ## Question
 
-People with a 401(k) plan hold more wealth. Does the plan cause that, or do good savers simply enrol?
+A 401(k) is a retirement savings plan that US employers offer. People who have one hold more wealth. Does the plan cause that, or do good savers simply enrol?
+
+{{< include /includes/chart-401k-who.html >}}
+
+Income drives both who joins and how much people save. A simple comparison mixes the two effects.
 
 ## Approach
 
-The data covers 9\'915 US households from the Survey of Income and Program Participation. The project compares naive regression with matching, weighting, doubly robust estimation and Double ML. It then checks the answer with employer eligibility as an instrument.
+The data covers 9\'915 US households from the Survey of Income and Program Participation. The project estimates the effect in several ways, each with different assumptions:
 
-## Result
+- **Regression** adds controls for income, age, education and family one step at a time.
+- **Matching and weighting** compare households that were equally likely to join.
+- **Doubly robust estimation and Double ML** model both joining and wealth, so a mistake in one model matters less.
+- **An instrument** uses the fact that some employers offer a plan and others do not.
 
-The unadjusted effect is $27\'372. Methods that adjust for who enrols put it between about $9\'400 and $13\'200, with $11\'238 from Double ML with Lasso. The instrument gives $7\'327, for people who join because their employer offers a plan.
+{{< include /includes/chart-401k-balance.html >}}
+
+## Results
+
+The unadjusted difference is $27\'372. Controlling for income removes most of the excess, and the remaining controls change little.
+
+{{< include /includes/chart-401k-steps.html >}}
+
+Methods that adjust for who enrols put the effect between about $9\'400 and $13\'200, with $11\'238 from Double ML with Lasso. The instrument gives $7\'327, for people who join because their employer offers a plan.
 
 {{< include /includes/chart-401k-page.html >}}
 

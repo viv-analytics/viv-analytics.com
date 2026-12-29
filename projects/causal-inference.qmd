@@ -26,6 +26,8 @@ The data covers 9\'915 US households from the Survey of Income and Program Parti
 - **Doubly robust estimation and Double ML** model both joining and wealth, so a mistake in one model matters less.
 - **An instrument** uses the fact that some employers offer a plan and others do not.
 
+{{< include /includes/diagram-401k.html >}}
+
 {{< include /includes/chart-401k-balance.html >}}
 
 ## Results

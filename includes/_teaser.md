@@ -7,5 +7,7 @@
 ### [How punctual is Swiss public transport?](/projects/public-transport.qmd)
 
 {{< include /includes/answers/_public-transport.md >}}
+
+{{< include /includes/chart-mini-hours.html >}}
 :::
 ::::::

@@ -14,8 +14,10 @@ Every day, Swiss transport companies publish planned and actual times for buses,
 
 A scheduled Databricks job runs every morning, after the source has published the previous day. Each step hands over to the next only when it has succeeded.
 
+{{< include /includes/diagram-transport.html >}}
+
 ```{=html}
-<ol class="tiers">
+<ol class="vh">
 <li><b>Landing</b> <span>Download new day files and the official register of stops and operators.</span></li>
 <li><b>Bronze</b> <span>Auto Loader stores every raw row with its source file.</span></li>
 <li><b>Silver</b> <span>A Lakeflow pipeline sets types and calculates delays. Rows without a day, trip or stop go to quarantine. Register changes are kept as history.</span></li>
@@ -24,6 +26,8 @@ A scheduled Databricks job runs every morning, after the source has published th
 <li><b>Metrics</b> <span>One metric view defines "on time" once, for the dashboard, for SQL and for questions in plain language with Genie.</span></li>
 </ol>
 ```
+
+{{< include /includes/diagram-tiers.html >}}
 
 Three design choices matter most:
 

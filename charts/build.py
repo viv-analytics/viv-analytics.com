@@ -199,3 +199,118 @@ chart("transport-hours", "Punctuality collapses in the evening rush hour",
       "Share of arrivals less than 3 minutes late, by planned hour",
       key(("k-dot k1", "S-Bahn"), ("k-dot k2", "Tram"), ("k-dot k3", "Bus")) + svg,
       f"Between 5 and 6 pm: {', '.join(dips)}. The scale starts at 60%. Same data as above.")
+
+# Pipeline diagram: a wide drawing for desktop and a tall one for phones ----------------
+# Same grammar as the architecture overview of the project: tags, zones, labelled arrows.
+SOURCE = ("Source", "Open data", ["Planned and actual", "times, stop register"], "ext")
+STEPS = [
+    ("1 \u00b7 Daily job", "Landing", ["Downloads only the", "day files still missing"], ""),
+    ("2 \u00b7 Auto Loader", "Bronze", ["Keeps every raw row", "with its source file"], ""),
+    ("3 \u00b7 Lakeflow", "Silver", ["Sets types, calculates", "delays, keeps history"], ""),
+    ("4 \u00b7 Star schema", "Gold", ["Joins each event to the", "stop valid on that day"], "focal"),
+    ("5 \u00b7 Checks", "Quality gate", ["At most 0.1% bad rows,", "yesterday is included"], ""),
+    ("6 \u00b7 Metric view", "Metrics", ["Defines \u201con time\u201d", "once for everyone"], ""),
+]
+QUARANTINE = ("", "Quarantine", ["Rows without a day,", "trip or stop"], "side")
+FAILED = ("", "Check failed", ["Metrics and dashboard", "are not updated"], "side")
+
+
+def node(x, y, w, h, tag, name, text, cls):
+    out, top = f'<rect class="box" x="{x}" y="{y}" width="{w}" height="{h}" rx="8"/>', y + 26
+    if tag:
+        out += (f'<rect class="tag" x="{x + 12}" y="{y + 11}" width="{len(tag) * 6.1 + 12:.0f}" height="17" rx="3"/>'
+                f'<text class="mono" x="{x + 18}" y="{y + 23}">{tag.upper()}</text>')
+        top = y + 50
+    out += f'<text class="nm" x="{x + 13}" y="{top}">{name}</text>'
+    out += "".join(f'<text x="{x + 13}" y="{top + 20 + 17 * i}">{line}</text>' for i, line in enumerate(text))
+    return f'<g class="{cls}">{out}</g>'
+
+
+def arrow(d, cls="", mark="m"):
+    return f'<path class="ar {cls}" d="{d}" marker-end="url(#{mark}{"-" + cls if cls else ""})"/>'
+
+
+def label(x, y, text, anchor="middle"):
+    return f'<text class="mono" x="{x}" y="{y}" text-anchor="{anchor}">{text.upper()}</text>'
+
+
+def zone(x, y, w, h, text):
+    return (f'<rect class="zone" x="{x}" y="{y}" width="{w}" height="{h}" rx="10"/>'
+            + label(x + 16, y + 22, text, "start"))
+
+
+def markers(name):
+    return "".join(
+        f'<marker id="{name}{"-" + c if c else ""}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
+        f'orient="auto"><path class="mk {c}" d="M0 0 10 5 0 10z"/></marker>' for c in ("", "fail", "ext"))
+
+
+def wide():
+    w, h, r1, r2, cols = 176, 100, 140, 300, (222, 442, 662)
+    out = markers("m") + zone(202, 1, 656, 535, "Databricks") + zone(894, 208, 161, 273, "For users")
+    out += node(1, r1, 156, h, *SOURCE) + arrow(f"M161 {r1 + 50}H217", "ext") + label(180, r1 + 40, "Files")
+    out += node(1, r2, 156, h, "CI/CD", "GitHub Actions", ["Tests and deploys", "every change"], "ext")
+    out += arrow(f"M161 {r2 + 50}H198", "ext") + label(179, r2 + 40, "Deploy")
+    for i, s in enumerate(STEPS):
+        x, y = cols[i % 3], r1 if i < 3 else r2
+        out += node(x, y, w, h, *s)
+        if i % 3:
+            out += arrow(f"M{x - 40} {y + 50}H{x - 5}")
+    mid, a, b = (r1 + h + r2) / 2, cols[2] + w / 2, cols[0] + w / 2
+    out += arrow(f"M{a} {r1 + h + 4}V{mid - 8}q0 8 -8 8H{b + 8}q-8 0 -8 8V{r2 - 5}")
+    out += label((a + b) / 2, mid - 8, "Only valid rows")
+    out += label(640, r2 + 40, "Passed")
+    out += node(cols[2], 20, w, 76, *QUARANTINE) + arrow(f"M{a} {r1 - 4}V101", "fail")
+    out += label(a - 10, 122, "Bad rows", "end")
+    g = cols[1] + w / 2
+    out += node(cols[1], r2 + h + 42, w, 76, *FAILED) + arrow(f"M{g} {r2 + h + 4}V{r2 + h + 37}", "fail")
+    out += label(g + 10, r2 + h + 25, "Failed", "start")
+    for i, (name, text) in enumerate((("Dashboard", "Daily overview"), ("SQL", "Own queries"), ("Genie", "Plain language"))):
+        out += node(908, 246 + 78 * i, 133, 64, "", name, [text], "")
+    out += arrow(f"M842 {r2 + 50}H889", "ext")
+    return f'<svg class="wide" viewBox="0 0 1056 537" aria-hidden="true">{out}</svg>'
+
+
+def tall():
+    x, w, h, out = 13, 274, 100, ""
+    out += node(1, 1, 298, h, *SOURCE) + arrow("M40 105V161", "ext", "n") + label(50, 124, "Files", "start")
+    top, y = 128, 166
+    for i, s in enumerate(STEPS):
+        out += node(x, y, w, h, *s)
+        y += h
+        if i in (2, 4):
+            out += arrow(f"M76 {y + 4}V{y + 52}q0 8 8 8H95", "fail", "n")
+            out += node(100, y + 22, w - 87, 76, *(QUARANTINE if i == 2 else FAILED))
+            out += arrow(f"M40 {y + 4}V{y + 115}", "", "n")
+            y += 120
+        elif i < 5:
+            out += arrow(f"M40 {y + 4}V{y + 23}", "", "n")
+            y += 28
+    out = markers("n") + zone(1, top, 298, y + 14 - top, "") + label(287, top + 22, "Databricks", "end") + out
+    out += arrow(f"M40 {y + 4}V{y + 41}", "ext", "n")
+    out += node(1, y + 46, 298, 82, "", "For users", ["Dashboard, SQL, and Genie for", "questions in plain language"], "")
+    out += node(1, y + 142, 298, 82, "", "GitHub Actions", ["Tests and deploys every change", "to the pipeline"], "ext")
+    return f'<svg class="tall" viewBox="0 0 300 {y + 225}" aria-hidden="true">{out}</svg>'
+
+
+(ROOT / "includes" / "diagram-transport.html").write_text(
+    '<figure class="chart diagram"><h3>From daily files to one trusted metric</h3>'
+    '<p class="sub">Dashed red arrows show what happens to bad rows and failed checks</p>'
+    + wide() + tall() + "</figure>\n", encoding="utf-8")
+
+# Data tiers: real text in columns, so it stacks on phones and stays readable for crawlers ----
+TIERS = [  # name, tool, format, example, label of the arc to the next tier
+    ("Landing", "Download task", "CSV files", "Day files and the official stop register", "Auto Loader"),
+    ("Bronze", "Auto Loader", "Delta, streaming", "Every raw row with its file path, nothing dropped", "Check + type"),
+    ("Silver", "Expectations and Auto CDC", "Delta, with history", "Typed stop events, rejected rows in quarantine", "Star schema"),
+    ("Gold", "Materialized views", "Star schema with keys", "Each event with the stop as it was that day", "Measures"),
+    ("Metrics", "Metric view in YAML", "Unity Catalog metric view", "On-time rate, with English and German synonyms", ""),
+]
+tiers = "".join(
+    f'<li{" class=focal" if name == "Gold" else ""}>' + (f'<i class="arc" aria-hidden="true"><span>{arc}</span></i>' if arc else "")
+    + f"<h4>{name}</h4><dl><dt>Tool</dt><dd>{tool}</dd><dt>Format</dt><dd>{fmt}</dd><dt>Holds</dt><dd>{holds}</dd></dl></li>"
+    for name, tool, fmt, holds, arc in TIERS)
+(ROOT / "includes" / "diagram-tiers.html").write_text(
+    '<figure class="chart diagram"><h3>What each data tier adds</h3>'
+    '<p class="sub">Raw files and rows are kept, so an error can be traced back to its source</p>'
+    f'<ol class="tiers">{tiers}</ol></figure>\n', encoding="utf-8")

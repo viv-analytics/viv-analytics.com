@@ -1,8 +1,18 @@
 ---
 title: "Projects"
-description: "Four public projects with code. Each page gives the question, the approach, the result and the limits."
+description: "Four data science projects with code, results and limits, and two data engineering projects in progress."
 ---
 
 ::::: {.band}
+## Data science {.kind}
+
+Which answer does the data support, and how sure is it?
+
 {{< include /includes/_cards.md >}}
+
+## Data engineering {.kind}
+
+Can the same answer be produced every day, from data that has been checked?
+
+{{< include /includes/_teaser.md >}}
 :::::

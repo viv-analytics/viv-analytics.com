@@ -1,11 +1,21 @@
 ---
 body-classes: home
-pagetitle: "v|v Analytics: data science projects"
-description: "Four public data science projects: insurance claims, causal inference, partner benchmarking and churn."
+pagetitle: "v|v analytics: data science and engineering"
+description: "Data science and data engineering projects that check the first number, with code, uncertainty and limits."
 ---
 
 {{< include includes/hero.html >}}
 
 ::::: {.band}
+## Data science {.kind}
+
+Which answer does the data support, and how sure is it?
+
 {{< include includes/_cards.md >}}
+
+## Data engineering {.kind}
+
+Can the same answer be produced every day, from data that has been checked?
+
+{{< include includes/_teaser.md >}}
 :::::

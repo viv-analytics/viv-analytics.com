@@ -1,42 +1,38 @@
 :::::: {.projects}
-::: {.p .a}
+::: {.p}
 ### [Does a 401(k) plan build wealth?](/projects/causal-inference.qmd)
 
-Separates the effect of a savings plan from the kind of people who enrol, using five estimation strategies.
+People with a plan hold far more wealth, but they also earn more. Eight estimates separate the two.
 
-```{=html}
-<div class="bars" role="img" aria-label="Bar chart of the estimated 401(k) effect by method: Naive $27'372, Doubly robust $12'283, Double ML $11'238, Weighting $9'432, Instrument $7'327"><div class=x><span>Naive</span><u style="width:100.0%"></u><em>$27'372</em></div><div><span>Doubly robust</span><u style="width:44.9%"></u><em>$12'283</em></div><div><span>Double ML</span><u style="width:41.1%"></u><em>$11'238</em></div><div><span>Weighting</span><u style="width:34.5%"></u><em>$9'432</em></div><div><span>Instrument</span><u style="width:26.8%"></u><em>$7'327</em></div></div>
-```
+[[\$27\'372]{.was} \$11\'238]{.n}
 
-[\$11\'238]{.n}
-
-[Double ML estimate, against \$27\'372 without adjustment]{.l}
+[Raw gap in net financial assets, and the Double ML estimate]{.l}
 :::
 ::: {.p}
-### [Motor claims: risk, fraud and cost](/projects/claims-process.qmd)
+### [Does steering claims to partners save money?](/projects/claims-networks.qmd)
 
-Turns raw model scores into claim probabilities usable for routing and pricing, on 678\'013 French motor policies.
+Steered claims look much cheaper, mostly because they are smaller claims. Built in R on synthetic data with a known answer.
 
-[0.0005]{.n}
+[[44.2%]{.was} 6.0%]{.n}
 
-[Calibration error after beta calibration, down from 0.384]{.l}
+[Raw cost difference, and the estimate after adjustment]{.l}
 :::
 ::: {.p}
-### [Steering claims to a partner network](/projects/claims-networks.qmd)
+### [Can you trust a predicted claim risk?](/projects/claims-process.qmd)
 
-Compares repair partners fairly and asks whether steering claims to them lowers cost. Built in R on synthetic data.
+A model can rank policies well and still predict far too many claims. Calibration corrects that on 678\'013 French motor policies.
 
-[6.0%]{.n}
+[[0.384]{.was} 0.0005]{.n}
 
-[Estimated cost reduction, against 44% in the raw comparison]{.l}
+[Expected calibration error, before and after beta calibration]{.l}
 :::
 ::: {.p}
 ### [Which customers will leave?](/projects/churn.qmd)
 
-Predicts e-commerce churn with four models, calibrated probabilities and SHAP explanations.
+Four models compete on the same e-commerce customers. SHAP shows what drives each prediction.
 
-[0.983]{.n}
+[[0.679]{.was} 0.983]{.n}
 
-[PR-AUC on the held-out test set, with 17% churners]{.l}
+[PR-AUC on the test set, logistic regression and CatBoost]{.l}
 :::
 ::::::

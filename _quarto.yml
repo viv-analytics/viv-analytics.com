@@ -6,10 +6,13 @@ project:
 
 website:
   title: "v|v analytics"
-  description: "Public data science projects in causal inference, calibration and insurance analytics."
+  description: "Data science and data engineering projects that check the first number, with code, uncertainty and limits."
   site-url: https://viv-analytics.com
   favicon: images/logo.svg
+  image: images/social.png
+  image-alt: "The first number is often wrong. Raw and adjusted estimates from two projects."
   open-graph: true
+  twitter-card: true
   search: false
   navbar:
     left: []

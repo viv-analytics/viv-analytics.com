@@ -1,42 +1,38 @@
 :::::: {.projects}
-::: {.p .a}
+::: {.p}
 ### [Does a 401(k) plan build wealth?](/projects/causal-inference.qmd)
 
-Separates the effect of a savings plan from the kind of people who enrol, using five estimation strategies.
-
-```{=html}
-<div class="bars" role="img" aria-label="Bar chart of the estimated 401(k) effect by method: Naive $27'372, Doubly robust $12'283, Double ML $11'238, Weighting $9'432, Instrument $7'327"><div class=x><span>Naive</span><u style="width:100.0%"></u><em>$27'372</em></div><div><span>Doubly robust</span><u style="width:44.9%"></u><em>$12'283</em></div><div><span>Double ML</span><u style="width:41.1%"></u><em>$11'238</em></div><div><span>Weighting</span><u style="width:34.5%"></u><em>$9'432</em></div><div><span>Instrument</span><u style="width:26.8%"></u><em>$7'327</em></div></div>
-```
+[Probably, but by less than half of what the raw data suggests.]{.a}
 
 [\$11\'238]{.n}
 
-[Double ML estimate, against \$27\'372 without adjustment]{.l}
+[estimated gain in net financial assets. The raw gap is \$27\'372, largely because people with a plan also earn more.]{.l}
 :::
 ::: {.p}
-### [Motor claims: risk, fraud and cost](/projects/claims-process.qmd)
+### [Does steering claims to partners save money?](/projects/claims-networks.qmd)
 
-Turns raw model scores into claim probabilities usable for routing and pricing, on 678\'013 French motor policies.
-
-[0.0005]{.n}
-
-[Calibration error after beta calibration, down from 0.384]{.l}
-:::
-::: {.p}
-### [Steering claims to a partner network](/projects/claims-networks.qmd)
-
-Compares repair partners fairly and asks whether steering claims to them lowers cost. Built in R on synthetic data.
+[Yes, but only a little.]{.a}
 
 [6.0%]{.n}
 
-[Estimated cost reduction, against 44% in the raw comparison]{.l}
+[lower repair cost in synthetic data. The raw data suggests 44%, because steered claims are mostly smaller ones.]{.l}
+:::
+::: {.p}
+### [Can you trust a predicted claim risk?](/projects/claims-process.qmd)
+
+[Only after calibration.]{.a}
+
+[0.05 points]{.n}
+
+[average gap between predicted and actual claim rate, in percentage points. Before calibration it was 38.]{.l}
 :::
 ::: {.p}
 ### [Which customers will leave?](/projects/churn.qmd)
 
-Predicts e-commerce churn with four models, calibrated probabilities and SHAP explanations.
+[Mostly new customers and those with a recent complaint.]{.a}
 
-[0.983]{.n}
+[96%]{.n}
 
-[PR-AUC on the held-out test set, with 17% churners]{.l}
+[of leaving customers were found in the test data. Of all customers flagged, 97% really left.]{.l}
 :::
 ::::::

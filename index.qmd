@@ -1,11 +1,21 @@
 ---
 body-classes: home
-pagetitle: "v|v Analytics: data science projects"
-description: "Four public data science projects: insurance claims, causal inference, partner benchmarking and churn."
+pagetitle: "v|v analytics: data science and engineering"
+description: "Data science projects that test what the numbers really say, and data engineering projects on Databricks that deliver checked data."
 ---
 
 {{< include includes/hero.html >}}
 
 ::::: {.band}
+## Data science {#data-science .kind}
+
+What do the numbers really say? Projects with code, uncertainty and limits.
+
 {{< include includes/_cards.md >}}
+
+## Data engineering on Databricks {#data-engineering .kind}
+
+How does reliable data arrive every day? Pipelines on Swiss open data, built the same way and deployed with GitHub Actions.
+
+{{< include includes/_teaser.md >}}
 :::::

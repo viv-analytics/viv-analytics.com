@@ -41,15 +41,22 @@ Three design choices matter most:
 
 {{< include /includes/chart-transport-growth.html >}}
 
-**A first answer.** From 26 November to 9 December 2026, 83.8% of 30.8 million measured arrivals were less than 3 minutes late. Of 1.9 million trips, 6.6% started on time and still arrived at least 3 minutes late.
+**A clear answer.** From 24 October to late December 2026, 85.0% of 144 million measured arrivals were less than 3 minutes late. Rail does better than road.
 
-{{< include /includes/chart-transport-first.html >}}
+{{< include /includes/chart-transport-modes.html >}}
+
+The time of day matters more than the type of transport. Early in the morning, about 95% of arrivals are on time. Between 5 and 6 pm it is only 68%, and one bus in three is late.
+
+{{< include /includes/chart-transport-hours.html >}}
+
+Delays also build up on the way. In a sample of 1.9 million trips from 26 November to 9 December 2026, 6.6% started on time and still arrived at least 3 minutes late.
 
 **Reliable answers in plain language.** Genie turns questions in English or German into SQL. A fixed set of 15 test questions checks it. It answered 9 correctly at first, and all 15 after clearer rules and examples.
 
 ## Limits
 
-- The punctuality figures come from short samples in November and December. They do not describe a whole year.
+- The data covers about two months of autumn and early winter. It does not describe a whole year.
+- The figures show when delays happen, not why. Traffic is a likely reason for the evening drop, but the data does not prove it.
 - Some actual times are forecasts reported by the operator, not measurements at the stop.
 - Every arrival counts the same, whether the vehicle is full or empty. The figures describe vehicles, not passengers.
 - The project runs on the free edition of Databricks, with limited daily computing time. It is a demonstration, not a service with guaranteed availability.

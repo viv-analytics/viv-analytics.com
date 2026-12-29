@@ -13,7 +13,7 @@ All data is public or synthetic. Figures on synthetic data are marked as such an
 
 ## Data engineering
 
-- [How punctual is Swiss public transport?](https://viv-analytics.com/projects/public-transport.llms.md): Daily Databricks pipeline on Swiss open data with Auto Loader, Lakeflow, Unity Catalog, quality gates, a metric view and Genie. 83.8% of arrivals less than 3 minutes late in a two-week sample. In progress, code not public yet.
+- [How punctual is Swiss public transport?](https://viv-analytics.com/projects/public-transport.llms.md): Daily Databricks pipeline on Swiss open data with Auto Loader, Lakeflow, Unity Catalog, quality gates, a metric view and Genie. 85.0% of 144 million arrivals were less than 3 minutes late, but only 68% between 5 and 6 pm (24 October to late December 2026). In progress, code not public yet.
 - [How do Swiss parliamentary groups vote?](https://viv-analytics.com/index.llms.md): Databricks pipeline on votes, speeches and business items. In progress, results to follow.
 
 ## Optional

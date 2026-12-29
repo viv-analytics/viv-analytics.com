@@ -152,8 +152,50 @@ chart("transport-growth", "The history was loaded in four daily batches",
       "".join(row(n, bar(v, 135), f"{v:.1f}") for n, v in growth),
       "Batches keep each run within the daily quota of the free workspace. Since then, one new day arrives per run. All dates are in 2026.")
 
-first = [("Metro", 96.3), ("Bus", 86.1), ("Sunday", 90.5), ("Monday", 84.7)]
-chart("transport-first", "Metro beats bus, and Sunday beats Monday",
+# Query result from the metric view, 24 October to late December 2026.
+with open(ROOT / "charts" / "punctuality.csv", encoding="utf-8") as f:
+    hours = [(r["transport_category"], int(r["hour_local"]), int(r["measured_arrivals"]), float(r["on_time_rate"]))
+             for r in csv.DictReader(f)]
+
+
+def rate(rows):
+    rows = list(rows)
+    return 100 * sum(n * r for _, _, n, r in rows) / sum(n for _, _, n, _ in rows)
+
+
+modes = sorted(((rate(h for h in hours if h[0] == m), m) for m in {h[0] for h in hours} if m != "Other"), reverse=True)
+chart("transport-modes", "S-Bahn trains are most punctual, buses least",
       "Share of arrivals less than 3 minutes late",
-      "".join(row(n, bar(v, 100), pct(v), "gap" if n == "Sunday" else "") for n, v in first),
-      "Two days only, 29 and 30 November 2026, so read this as a first look.")
+      "".join(row({"Long-distance rail": "Long-distance"}.get(m, m), bar(v, 100), pct(v)) for v, m in modes),
+      "144 million measured arrivals, 24 October to late December 2026. Buses account for 83% of them.")
+
+HX0, HY0, HW, HH, YLO, YHI = 44, 12, 364, 250, 60, 100
+
+
+def hx(h):
+    return HX0 + HW * (h - 5) / 18
+
+
+def hy(v):
+    return HY0 + HH * (YHI - v) / (YHI - YLO)
+
+
+lines, dips = "", []
+for mode, cls in [("S-Bahn", "l1"), ("Tram", "l2"), ("Bus", "l3")]:
+    pts = [(h, 100 * r) for m, h, _, r in hours if m == mode and h >= 5]
+    assert len(pts) == 19 and all(YLO < v < YHI for _, v in pts)
+    dip = dict(pts)[17]
+    dips.append(f"{mode} {dip:.0f}%")
+    lines += (f'<polyline class="{cls}" points="' + " ".join(f"{hx(h):.1f},{hy(v):.1f}" for h, v in pts) + '"/>'
+              + "".join(f'<circle class="{cls}" cx="{hx(h):.1f}" cy="{hy(v):.1f}" r="{5 if h == 17 else 3}"><title>{mode}, {h}:00 to {h}:59, {v:.1f}%</title></circle>' for h, v in pts)
+              + f'<text class="val" x="{hx(17):.1f}" y="{hy(dip) + (-22 if mode == "Tram" else 20):.1f}" text-anchor="middle">{dip:.0f}%</text>')
+svg = ('<svg viewBox="0 0 420 312" role="img" aria-label="Line chart of the on-time rate by hour. '
+       f'All three lines drop between 5 and 6 pm: {", ".join(dips)}.">'
+       + "".join(f'<line class="grid" x1="{HX0}" x2="{HX0 + HW}" y1="{hy(v):.1f}" y2="{hy(v):.1f}"/>'
+                 f'<text x="{HX0 - 8}" y="{hy(v) + 5:.1f}" text-anchor="end">{v}%</text>' for v in range(60, 101, 10))
+       + "".join(f'<text x="{hx(h):.1f}" y="{HY0 + HH + 22}" text-anchor="middle">{h}</text>' for h in (5, 8, 11, 14, 17, 20, 23))
+       + f'<text x="{HX0 + HW / 2}" y="{HY0 + HH + 44}" text-anchor="middle">Hour of the day</text>' + lines + "</svg>")
+chart("transport-hours", "Punctuality collapses in the evening rush hour",
+      "Share of arrivals less than 3 minutes late, by planned hour",
+      key(("k-dot k1", "S-Bahn"), ("k-dot k2", "Tram"), ("k-dot k3", "Bus")) + svg,
+      f"Between 5 and 6 pm: {', '.join(dips)}. The scale starts at 60%. Same data as above.")

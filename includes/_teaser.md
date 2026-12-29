@@ -6,13 +6,13 @@
 ::: {.p .soon .open}
 ### [How punctual is Swiss public transport?](/projects/public-transport.qmd)
 
-[Five out of six arrivals are on time.]{.a}
+[Mostly on time, except in the evening rush hour.]{.a}
 
-[83.8%]{.n}
+[85.0%]{.n}
 
-[of 30.8 million arrivals in a two-week sample were less than 3 minutes late (26 November to 9 December 2026).]{.l}
+[of 144 million arrivals since 24 October 2026 were less than 3 minutes late. Between 5 and 6 pm it was 68%.]{.l}
 
-The pipeline adds about 2.4 million stop events every day and checks them before publishing. Data goes back to 24 October 2026.
+The pipeline adds about 2.4 million stop events every day and checks them before publishing.
 
 [In progress, code not public yet. Data: [opentransportdata.swiss](https://opentransportdata.swiss)]{.l}
 :::

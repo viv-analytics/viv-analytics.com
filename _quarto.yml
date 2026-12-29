@@ -19,7 +19,8 @@ website:
   navbar:
     left: []
     right:
-      - {text: Projects, href: projects/index.qmd}
+      - {text: Data science, href: "index.qmd#data-science"}
+      - {text: Data engineering, href: "index.qmd#data-engineering"}
       - {text: GitHub, href: "https://github.com/viv-analytics"}
       - {text: LinkedIn, href: "https://www.linkedin.com/in/vivian-r-steiger/"}
 

@@ -9,6 +9,10 @@ include-in-header: ../includes/ld/claims-process.html
 {{< include /includes/answers/_claims-process.md >}}
 ::::
 
+[Try the live demo](https://uc03-claims.streamlit.app){.go}
+
+[Describe a policy and see its expected claims and cost. After a quiet period, the demo needs a minute or two to start.]{.hint}
+
 ## Question
 
 How often will a policy have a claim, what will it cost, and does each risk group pay for itself?

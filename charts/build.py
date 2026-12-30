@@ -120,14 +120,14 @@ chart("steering-partners", "Adjusted ratios recover the true partner cost",
       svg, f"{len(partners)} partners that received steered claims. 1 means average for the partner type, and the dashed line marks a "
       "perfect estimate. Correlation with the true ratio is 0.996, against 0.11 for raw average cost.")
 
-effects = [("All claims", 6.0, 4.7, 7.2, -.9, 12.8, None), ("Glass", 15.9, 14.7, 17.0, 7.4, 24.3, 15.2), ("Body", 8.6, 7.6, 9.5, 3.2, 14.0, 7.6),
-           ("Engine", 5.7, 4.2, 7.1, -.1, 11.5, 5.7), ("Total loss", 3.5, .9, 6.1, -12.1, 19.2, 2.1)]
+effects = [("All claims", 5.9, 4.7, 7.2, -.5, 12.4, 5.0), ("Glass", 15.7, 14.7, 16.8, 6.9, 24.6, 15.2), ("Body", 8.5, 7.6, 9.5, 3.1, 14.0, 7.6),
+           ("Engine", 5.9, 4.4, 7.3, .2, 11.6, 5.7), ("Total loss", 3.5, .9, 6.1, -11.4, 18.4, 2.1)]
 chart("steering", "Clear for these partners, open for a new network",
       "Estimated saving in repair cost, with two 95% intervals",
       key(("k-bar", "These partners"), ("k-bar k-grey", "Any such network"))
       + "".join(row(n, span(e, lo, hi, -14, 26), pct(e), "pair") + row('<span class="vh">Any such network</span>', span(None, a, b, -14, 26), "", "grey")
                 for n, e, lo, hi, a, b, _ in effects),
-      "Synthetic data. The dashed line marks no saving. The simulation has 15.2% for glass, 7.6% for body, 5.7% for engine and 2.1% for total loss built in.")
+      "Synthetic data. The dashed line marks no saving. The simulation has 5.0% for all claims, 15.2% for glass, 7.6% for body, 5.7% for engine and 2.1% for total loss built in.")
 
 capacity = [("None", 151, 21, 281, 71), ("25% more", 439, 308, 570, 407), ("50% more", 546, 407, 685, 567), ("Twice as many", 667, 519, 815, 785)]
 chart("steering-choice", "Good partners need room for more claims",
@@ -418,7 +418,7 @@ def mini(name, rows, top, caption=""):
 
 
 mini("401k", [("Raw gap", 19559, usd(19559), "x"), ("Adjusted", 8288, usd(8288), "")], 19559)
-mini("steering", [("Raw saving", 44.2, "44.2%", "x"), ("Adjusted", 6.0, "6.0%", "")], 44.2)
+mini("steering", [("Raw saving", 44.2, "44.2%", "x"), ("Adjusted", 5.9, "5.9%", "")], 44.2)
 mini("claims", [("Riskiest tenth", 21.2, "21.2", ""), ("Safest tenth", 2.8, "2.8", "g")], 21.2, "Actual claims per 100 policy years, by predicted risk")
 mini("churn", [("Hidden copies", .971, "0.971", "x"), ("One row each", .918, "0.918", "")], 1, "Score of the same model (PR-AUC)")
 

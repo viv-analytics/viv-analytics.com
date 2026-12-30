@@ -1,6 +1,6 @@
 ---
 title: "Does steering claims to partners save money?"
-description: "Causal effect of steering and the choice of the partner in motor claims, in R and Quarto."
+description: "Causal effect of steering and the choice of the partner in motor claims."
 include-in-header: ../includes/ld/claims-networks.html
 ---
 
@@ -22,14 +22,14 @@ Glass claims are cheap and often steered. Total losses are expensive and rarely 
 The project simulates 10\'000 motor claims and 60 partners with known effects, so the methods can be checked against the truth.
 
 - **Partner comparison:** a hierarchical model compares partners on the same type of claim and shows how certain each rank is.
-- **Steering effect:** doubly robust estimation combines a model of who is steered with a model of cost.
-- **Partner choice:** an optimisation assigns claims to the cheapest suitable partner, within capacity limits. It learns on the first two years and is tested on the last two.
+- **Steering effect:** doubly robust estimation combines a model of who is steered with a model of cost. Both use boosted trees and predict claims that they have not seen.
+- **Partner choice:** an optimisation assigns claims to the cheapest suitable partner, within capacity limits. It learns on the first two years and is tested on the last two. Conformal prediction adds a cost range for each single claim.
 
 {{< include /includes/diagram-networks.html >}}
 
 ## Results
 
-Steered claims look 44.2% cheaper in the raw data. After adjustment, 6.0% remain. How certain this is depends on the question. For these partners, the interval is 4.7% to 7.2%. For a new network of the same kind it includes zero, because 45 partners with claims are a small sample.
+Steered claims look 44.2% cheaper in the raw data. After adjustment, 5.9% remain. How certain this is depends on the question. For these partners, the interval is 4.7% to 7.2%. For a new network of the same kind it includes zero, because 45 partners with claims are a small sample.
 
 {{< include /includes/chart-steering.html >}}
 
@@ -50,7 +50,7 @@ Steering saves CHF 387\'000 a year in the simulation. If every partner can take 
 ## Limits
 
 - All data is synthetic. The results say nothing about any real insurer or partner, including my employer.
-- The simulation contains no hidden factors. In a test with a hidden factor that shifts cost by 10%, the 95% interval contained the truth in only 2% of 500 simulated networks. With real claims, an experiment would be needed.
+- The simulation contains no hidden factors. In a test with a hidden factor that shifts cost by 10%, the 95% interval contained the truth in only 3% of 500 simulated networks. With real claims, an experiment would be needed.
 - The rule assumes that a partner with more claims stays as cheap as before.
 
 [View the code](https://github.com/viv-analytics/portfolio__ml_claims_networks){.go} [Next project: Can you trust a predicted claim risk?](claims-process.qmd){.next}

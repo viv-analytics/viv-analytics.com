@@ -9,6 +9,10 @@ include-in-header: ../includes/ld/churn.html
 {{< include /includes/answers/_churn.md >}}
 ::::
 
+[Try the live demo](https://uc01-churn.streamlit.app){.go}
+
+[Set the value of a customer, the cost of a contact and its success rate, and see whom to contact. After a quiet period, the demo needs a minute or two to start.]{.hint}
+
 ## Question
 
 Who is likely to leave, whom is it worth contacting, and what does a contact change?

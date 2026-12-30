@@ -4,4 +4,4 @@
 
 [lower repair cost in synthetic data. The raw data suggests 44%, because steered claims are mostly smaller ones.]{.l}
 
-[[Python]{.tag} [Doubly robust estimation]{.tag} [Partial pooling]{.tag} [Optimisation]{.tag} [Conformal prediction]{.tag}]{.tags}
+[[Python]{.tag} [Doubly robust estimation]{.tag} [Partial pooling]{.tag} [Optimisation]{.tag} [Conformal prediction]{.tag} [Streamlit]{.tag}]{.tags}

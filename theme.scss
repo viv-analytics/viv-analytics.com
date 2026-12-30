@@ -107,3 +107,5 @@ body.home main > header { display: none; }
   .arc { left: 28px; top: calc(100% + 5px); bottom: auto; width: 0; height: 22px; border: 0; border-left: 1.75px solid $text; border-radius: 0; } .arc span { inset: 3px auto auto 14px; white-space: nowrap; } .arc::after { right: auto; left: -6px; } } }
 @media (max-width: 1000px) { .prose .stages { flex-direction: column; gap: 34px; .step { min-height: 0; } li + li::before { left: 28px; top: -29px; width: 2px; height: 18px; margin: 0; } li + li::after { left: 24px; top: -13px; margin: 0; border: 5px solid transparent; border-top: 8px solid $text; border-bottom: 0; } } }
 @media (max-width: 480px) { .mini.bars div { grid-template-columns: 6.6rem minmax(0, 1fr) 5.2rem !important; } .hours { gap: 2px; .low b { bottom: calc(100% + 20px); } small { font-size: .62rem; } } }
+.answer + p { margin: 14px 0 12px; }
+.hint { display: block; font-size: .92rem; opacity: .85; margin-bottom: 1.6rem; }

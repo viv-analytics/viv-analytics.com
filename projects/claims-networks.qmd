@@ -9,6 +9,10 @@ include-in-header: ../includes/ld/claims-networks.html
 {{< include /includes/answers/_claims-networks.md >}}
 ::::
 
+[Try the live demo](https://uc02-steering.streamlit.app){.go}
+
+[Describe a claim and compare the expected cost of the partners. After a quiet period, the demo needs a minute or two to start.]{.hint}
+
 ## Question
 
 Insurers steer claims to partner companies to save money. Does steering lower cost, and which partner should get which claim?

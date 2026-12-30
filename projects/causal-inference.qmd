@@ -1,6 +1,6 @@
 ---
 title: "Does a 401(k) plan build wealth?"
-description: "Causal inference on a retirement savings programme."
+description: "Causal inference on a retirement savings programme: the offer, the choice and the single household."
 include-in-header: ../includes/ld/causal-inference.html
 ---
 
@@ -19,39 +19,43 @@ Income drives both who joins and how much people save. A simple comparison mixes
 
 ## Approach
 
-The data covers 9\'915 US households from the Survey of Income and Program Participation. The project estimates the effect in several ways, each with different assumptions:
+The data covers 9\'915 US households from 1991. The project separates two questions:
 
-- **Regression** adds controls for income, age, education and family one step at a time.
-- **Matching and weighting** compare households that were equally likely to join.
-- **Doubly robust estimation and Double ML** model both joining and wealth, so a mistake in one model matters less.
-- **An instrument** uses the fact that some employers offer a plan and others do not.
+- **The offer:** what changes if an employer offers a plan? A company or a government can decide this, and it is easier to compare fairly.
+- **Joining:** what changes if a household takes part? Good savers join more often, so this needs more care.
+
+All estimates use the same models: doubly robust scores with boosted trees, always predicted for households that the models have not seen.
 
 {{< include /includes/diagram-401k.html >}}
 
-{{< include /includes/chart-401k-balance.html >}}
-
 ## Results
 
-The unadjusted difference is $27\'372. Controlling for income removes most of the excess, and the remaining controls change little.
+An offer raises net financial assets by \$8\'288 on average (95% interval \$6\'024 to \$10\'552). The raw gap is \$19\'559. The gain is new wealth: money in the plan grows, and other savings do not shrink.
 
-{{< include /includes/chart-401k-steps.html >}}
+{{< include /includes/chart-401k-outcomes.html >}}
 
-Methods that adjust for who enrols put the effect between about $9\'400 and $13\'200, with $11\'238 from Double ML with Lasso. The instrument gives $7\'327, for people who join because their employer offers a plan.
+For households that joined, two strategies with different assumptions give almost the same answer.
 
 {{< include /includes/chart-401k-page.html >}}
 
+Households with a high income gain most in dollars. A causal forest finds them no better than income alone.
+
+For a single household, the data settles nothing. Similar households differ so much in wealth that no interval for an individual effect excludes zero.
+
+{{< include /includes/chart-401k-single.html >}}
+
 ## What this means in practice
 
-- **Judging the plan by the raw gap would overstate it.** The raw difference is about 2.4 times the adjusted estimate.
-- **Offering a plan still looks worthwhile.** Every adjusted estimate shown above is positive. The data does not show which plan design works best.
-- **The same trap waits in any voluntary programme,** such as loyalty schemes or training. People who join differ from those who don't, so compare similar people first.
+- **Judging the plan by the raw gap would overstate it.** For the offer it is 2.4 times the adjusted estimate.
+- **Offering a plan looks worthwhile.** The gain also shows in total wealth with home equity.
+- **An average is no promise.** "You would gain \$15\'000" has no basis in this data, whatever model produces it.
+- **The same trap waits in any voluntary programme,** such as loyalty schemes or training. Compare the offer, not only those who join.
 
 ## Limits
 
-- Matching, weighting and Double ML assume that all important confounders were measured.
-- The instrument relies on eligibility affecting wealth only through participation.
-- The intervals are wide and overlap, so the methods agree on direction and rough size, not on an exact figure. Double ML with boosted trees gives a higher $15\'558.
-- The causal forest is best read as exploratory. Its average is $11\'247, with an interval that includes zero.
+- Offers are not random. The analysis assumes that they are as good as random among households with the same income, age, education and family.
+- A hidden factor as strong as income could remove the effect in the worst case. No other measured factor comes close to income.
+- The data is from 1991, when these plans were new.
 
 [View the code](https://github.com/viv-analytics/portfolio__ml_causal_inference){.go} [Next project: Does steering claims to partners save money?](claims-networks.qmd){.next}
 :::

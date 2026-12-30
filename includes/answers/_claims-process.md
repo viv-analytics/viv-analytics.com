@@ -1,7 +1,7 @@
-[Only after calibration.]{.a}
+[For groups of policies yes, after a repair of the data.]{.a}
 
-[0.05 points]{.n}
+[31 of 32]{.n}
 
-[average gap between predicted and actual claim rate, in percentage points. Before calibration it was 38.]{.l}
+[risk groups cost what the model predicts, within a 95% interval. The premium for the youngest drivers is too low.]{.l}
 
-[[Python]{.tag} [CatBoost]{.tag} [Calibration]{.tag} [Gamma GLM]{.tag} [Streamlit]{.tag}]{.tags}
+[[Python]{.tag} [Poisson GLM]{.tag} [LightGBM]{.tag} [Conformal prediction]{.tag} [Streamlit]{.tag}]{.tags}

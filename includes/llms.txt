@@ -6,10 +6,10 @@ All data is public or synthetic. Figures on synthetic data are marked as such an
 
 ## Data science
 
-- [Does a 401(k) plan build wealth?](https://viv-analytics.com/projects/causal-inference.llms.md): Causal inference in Python. Estimated gain $11'238 (Double ML with Lasso), against a raw gap of $27'372.
-- [Does steering claims to partners save money?](https://viv-analytics.com/projects/claims-networks.llms.md): Causal inference in R on synthetic motor claims. Repair cost falls by an estimated 6.0%, against 44.2% in the raw comparison.
-- [Can you trust a predicted claim risk?](https://viv-analytics.com/projects/claims-process.llms.md): Probability calibration in Python on French motor insurance data. Calibration error falls from 0.384 to 0.0005.
-- [Which customers will leave?](https://viv-analytics.com/projects/churn.llms.md): Churn prediction in Python with CatBoost and XGBoost. Best PR-AUC 0.983, against 0.679 for logistic regression.
+- [Does a 401(k) plan build wealth?](https://viv-analytics.com/projects/causal-inference.llms.md): Causal inference in Python. An employer's offer raises net financial assets by an estimated $8'288 (95% interval $6'024 to $10'552), against a raw gap of $19'559. Other savings do not shrink.
+- [Does steering claims to partners save money?](https://viv-analytics.com/projects/claims-networks.llms.md): Causal inference in R on synthetic motor claims. Repair cost falls by an estimated 6.0%, against 44.2% in the raw comparison. Choosing the partner by cost can save as much again if partners have spare capacity.
+- [Can you trust a predicted claim risk?](https://viv-analytics.com/projects/claims-process.llms.md): Claim frequency, claim cost and pure premium in Python on French motor insurance data, after a repair of wrong claim counts. Predicted cost lies within the 95% interval for 31 of 32 risk groups.
+- [Which customers will leave?](https://viv-analytics.com/projects/churn.llms.md): Churn prediction in Python. PR-AUC about 0.90 for tree models and TabPFN, against 0.69 for logistic regression. Hidden copies in the public dataset lift the usual score to 0.97. A randomised test shows that a risk score does not find the customers who react to a contact.
 
 ## Data engineering
 

@@ -1,7 +1,7 @@
-[Mostly new customers and those with a recent complaint.]{.a}
+[Mostly new customers, above all those who complain.]{.a}
 
-[96%]{.n}
+[0.90]{.n}
 
-[of leaving customers were found in the test data. Of all customers flagged, 97% really left.]{.l}
+[PR-AUC on customers that the model has not seen, with 1 as the best score. The usual test on this dataset gives 0.97, because it contains hidden copies of the same customers.]{.l}
 
-[[Python]{.tag} [CatBoost]{.tag} [XGBoost]{.tag} [Calibration]{.tag} [SHAP]{.tag}]{.tags}
+[[Python]{.tag} [CatBoost]{.tag} [TabPFN]{.tag} [Uplift]{.tag} [Survival analysis]{.tag} [Conformal prediction]{.tag}]{.tags}

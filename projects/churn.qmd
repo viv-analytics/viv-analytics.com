@@ -1,6 +1,6 @@
 ---
 title: "Which customers will leave?"
-description: "Calibrated and explainable churn prediction for e-commerce."
+description: "Churn prediction without hidden copies, and why a risk score is no contact list."
 include-in-header: ../includes/ld/churn.html
 ---
 
@@ -11,41 +11,47 @@ include-in-header: ../includes/ld/churn.html
 
 ## Question
 
-Which customers are likely to leave, and what drives the prediction?
+Who is likely to leave, whom is it worth contacting, and what does a contact change?
 
 {{< include /includes/chart-churn-tenure.html >}}
 
 ## Approach
 
-The public Kaggle dataset has 5\'630 customers of an online shop, of whom 16.8% left.
+The public Kaggle dataset has 5\'630 rows from an online shop. Half of them are a shifted copy of the other half: the same customers, one month later. A random split puts copies of the test customers into the training data.
 
-- **Models:** logistic regression, random forest, XGBoost and CatBoost share one pipeline, so the comparison is fair.
-- **Data split:** 70% for training, 10% for calibration and 20% for testing.
-- **Metric:** PR-AUC, because few customers leave and a high score requires finding them without many false alarms.
+- **Repair:** one row per customer leaves 2\'536 customers, of whom 16.6% left.
+- **Models:** six models from logistic regression to TabPFN, a pre-trained neural network for small tables. Each is tested on 25 folds, with its settings chosen inside the training part.
+- **Two more questions, two more datasets:** a randomised e-mail test shows whom a contact changes, and two years of orders show when a customer comes back.
 
 {{< include /includes/diagram-churn.html >}}
 
 ## Results
 
-CatBoost and XGBoost reached a PR-AUC of 0.983 and 0.982 on the test set, against 0.679 for logistic regression. The risk drops sharply after the first months, and a straight-line model cannot follow that step.
+The copies lift the PR-AUC of the same model from 0.92 to 0.97. Removing exact copies hardly helps, because most copies differ by one month.
+
+{{< include /includes/chart-churn-leak.html >}}
+
+Without copies, four models reach about 0.90, and the data cannot tell them apart. The risk drops sharply after the first month, and a straight-line model cannot follow that step.
 
 {{< include /includes/chart-churn-models.html >}}
 
-At the chosen threshold, CatBoost finds 96% of the customers who left, and 97% of its warnings are right. Tenure and recent complaints matter most.
+A contact pays off if its expected benefit exceeds its cost. With an assumed value of 100 per customer, a cost of 5 and a success rate of 20%, CatBoost contacts 17% of the customers and finds 85% of those who leave.
 
-![Short tenure and a recent complaint push predictions towards churn.](/images/churn-shap.png){fig-alt="SHAP beeswarm plot for CatBoost. Tenure and recent complaints have the widest spread, followed by number of addresses, city tier and days since last order."}
+A high risk does not mean that a contact helps. In the e-mail test, the customers with the highest risk reacted no more than others. A model of the **effect** finds those who do.
+
+{{< include /includes/chart-churn-uplift.html >}}
 
 ## What this means in practice
 
-- **Look after new customers who complain.** Up to one month after joining, 72.9% of them left, against 39.4% without a complaint.
-- **Few offers would be wasted.** Only about 3 of 100 warnings concern a customer who would have stayed.
-- **Test the offer separately.** The model finds customers at risk. Only an experiment can show whether an offer keeps them.
+- **Look after new customers who complain.** Up to one month after joining, 69.4% of them left, against 36.8% without a complaint.
+- **Run a small experiment before a large campaign.** At a success rate of 5%, no contact is worth its cost, however good the model is.
+- **Rank by effect, not by risk.** A churn score answers who leaves. It does not answer whom to contact.
 
 ## Limits
 
-- The dataset contains 556 repeated customer records, and 193 of the 1\'126 test customers have an exact copy in the training or calibration data. The CatBoost score holds without them (0.984). In five-fold cross-validation with all copies removed, it averages 0.975.
-- The dataset is small and public. Scores this high would need checking on new customers before use.
-- SHAP values explain the model. They do not show what would happen if the business changed something.
+- The Kaggle data is one snapshot without dates, and its origin is not documented. The hidden copies raise doubts about the rest.
+- Value, cost and success rate are assumptions.
+- The e-mail test and the order data come from other shops. The method transfers, the numbers do not.
 
 [View the code](https://github.com/viv-analytics/portfolio__ml_analysis_churn){.go} [Next project: How punctual is Swiss public transport?](public-transport.qmd){.next}
 :::

@@ -1,6 +1,6 @@
 ---
 title: "Can you trust a predicted claim risk?"
-description: "Calibrated claim probabilities on French motor insurance data."
+description: "Claim frequency, claim cost and pure premium on French motor insurance data."
 include-in-header: ../includes/ld/claims-process.html
 ---
 
@@ -11,44 +11,48 @@ include-in-header: ../includes/ld/claims-process.html
 
 ## Question
 
-Which policies will produce a claim, how reliable is the predicted probability, and how much will a claim cost?
+How often will a policy have a claim, what will it cost, and does each risk group pay for itself?
 
 ## Approach
 
-The project uses the public freMTPL2 data: 678\'013 French motor policies and 26\'639 claim records. About 5% of policies have a claim.
+The project uses the public freMTPL2 data: 678\'013 French motor policies and a second table with the claim amounts. The two tables do not agree.
 
-- **Ranking:** logistic regression, random forest and CatBoost predict which policies will have a claim.
-- **Calibration:** four methods turn the scores into probabilities. They use a held-out split, which also controlled early stopping. The calibrated results come from separate test policies.
-- **Cost, fraud and reserves:** further models cover claim frequency, severity, reserves and fraud triage.
+{{< include /includes/chart-claims-block.html >}}
+
+- **Repair:** only claims with an amount count, and the block at the start is removed. 668\'626 policies remain.
+- **How often:** a regression with straight lines, one with curves, a neural network and boosting predict claims per year.
+- **How expensive:** fixed amounts, ordinary claims and large claims each get their own model.
 
 {{< include /includes/diagram-claims.html >}}
 
 ## Results
 
-CatBoost ranked policies best, with a ROC-AUC of 0.708 against 0.642 for logistic regression. Its raw probabilities were far too high, because the model was trained to give rare claims more weight. Beta calibration cut the expected calibration error from 0.384 to 0.0005 and left the ranking unchanged.
-
-![Beta calibration moves the scores onto the diagonal. The last point after calibration rests on few policies.](/images/claims-calibration.png){fig-alt="Reliability diagram. Before calibration, observed claim rates stay far below the predicted probabilities. After beta calibration, they follow the diagonal up to about 0.35."}
-
-After calibration, the prediction can be read as a claim rate. The tenth of policies with the highest predicted risk produced 30% of all policies with a claim.
+Predicted and actual claims agree from the safest to the riskiest tenth. The riskiest tenth has more than seven times as many claims as the safest.
 
 {{< include /includes/chart-claims-deciles.html >}}
 
-Claim cost is a different story. The available features say little about how expensive a claim will be.
+Boosting separates the risks best, but most of what happens is chance.
+
+{{< include /includes/chart-claims-models.html >}}
+
+Claim cost is a different story. The available features explain less than 1% of the differences, and a few claims carry most of the cost.
 
 {{< include /includes/chart-claims-severity.html >}}
 
+Together this gives the pure premium, on average €168 per year. The predicted total equals the actual total, and 31 of 32 groups by region, age and bonus lie within their interval. The exception is drivers up to 21 years: the model expects €362, the actual cost is €433.
+
 ## What this means in practice
 
-- **Check calibration before using a probability.** The raw model ranked policies just as well, but its probabilities were about 38 percentage points off on average.
-- **Calibrated probabilities can be added up.** Their sum is the number of policies with a claim to expect in a portfolio.
-- **Use the model for risk, not for claim cost.** For cost, a constant guess had a lower average error than every model tested.
+- **Compare the tables before training a model.** An earlier version of this project predicted 1.59 times the actual cost, mostly because of the wrong claim counts.
+- **Good calibration alone proves little.** A constant guess for everyone also has an almost perfect calibration error. What counts is agreement in every group.
+- **Set reserves with a limit, not with an average.** A conformal upper limit with a target of 99% covered 99.0% of new claims.
 
 ## Limits
 
-- A ROC-AUC of about 0.71 separates policies only moderately. The value lies in reliable probabilities, not in picking out single claims.
-- The data has no dates. With the policy number as a rough stand-in for time, the ROC-AUC on later policies averages 0.65.
-- The cost models are not ready for pricing. The predicted loss cost is 1.59 times the actual.
-- The data has no confirmed fraud labels. The fraud model learns proxies built from claim size and driver profile.
+- The data has no dates. Claims per year fall along the file, and a model trained on the first part predicts 12% to 26% too many claims for the rest.
+- A pure premium is not a price. Costs, margin and rules about permitted features are missing.
+- The average cost of a very large claim can hardly be estimated, because there are so few.
+- The data has no fraud labels, so the fraud model of the earlier version is gone.
 
 [View the code](https://github.com/viv-analytics/portfolio__ml_claims_process){.go} [Next project: Which customers will leave?](churn.qmd){.next}
 :::

@@ -1,6 +1,6 @@
 """Writes the HTML charts of the project pages to includes/. Run: python3 charts/build.py
 
-The figures come from re-runs of the project notebooks. partners.csv holds the
+The figures come from the result files of the project repositories. partners.csv holds the
 adjusted cost ratio of each repair partner and the ratio built into the simulation.
 """
 import csv
@@ -14,7 +14,7 @@ def pct(x, digits=1):
 
 
 def usd(x):
-    return "$" + f"{x:,}".replace(",", "'")
+    return ("\u2212" if x < 0 else "") + "$" + f"{abs(x):,}".replace(",", "'")
 
 
 def track(inner):
@@ -38,6 +38,14 @@ def interval(lo, hi, top):
     return f'<span class="c" style="left:{100 * lo / top:.1f}%;width:{100 * (hi - lo) / top:.1f}%"></span>'
 
 
+def span(e, lo, hi, a, b):
+    """Dot with interval on a scale from a to b, which may start below zero. The dashed line marks zero."""
+    at = lambda v: 100 * (v - a) / (b - a)
+    zero = f'<span class="limit" style="left:{at(0):.1f}%"></span> ' if a < 0 else ""
+    dot_ = "" if e is None else f' <span class="d" style="left:{at(e):.1f}%"></span>'
+    return f'{zero}<span class="c" style="left:{at(lo):.1f}%;width:{at(hi) - at(lo):.1f}%"></span>{dot_}'
+
+
 def key(*items):
     return '<p class="key">' + " ".join(f'<span class="{c}">{t}</span>' for c, t in items) + "</p>"
 
@@ -55,23 +63,26 @@ chart("401k-who", "Higher earners join far more often",
       "".join(row(n, bar(v, 50), pct(v)) for n, v in fifths),
       "Median income runs from $12'240 in the lowest fifth to $69'612 in the highest.")
 
-steps = [("No controls", 27372, 24075, 30668), ("+ demographics", 22831, 19619, 26043),
-         ("+ income", 11965, 8046, 15884), ("+ two earners", 12737, 8942, 16533), ("+ IRA", 11068, 7355, 14782)]
-chart("401k-steps", "Income explains most of the gap",
-      "Estimated effect on net financial assets as controls are added to a regression",
-      "".join(row(n, interval(lo, hi, 32000) + " " + dot(e, 32000), usd(e), "bad" if i == 0 else "")
-              for i, (n, e, lo, hi) in enumerate(steps)),
-      "Each row adds to the one above. Lines are 95% intervals. Demographics are age, education, family size and marital status. "
-      "IRA is an individual retirement account.")
+outcomes = [("Money in the plan", 8489, 7993, 8985), ("Other savings", -127, -2320, 2065),
+            ("Both together", 8288, 6024, 10552), ("With home equity", 8363, 4727, 11998)]
+chart("401k-outcomes", "New wealth, not moved money",
+      "Average effect of an offer on what a household owns",
+      "".join(row(n, span(e, lo, hi, -4000, 13000), usd(e)) for n, e, lo, hi in outcomes),
+      "Lines are 95% intervals, the dashed line marks zero. If households had only moved money into the plan, other savings would have shrunk.")
 
-balance = [("Income", .662, .022), ("Has an IRA", .362, .006), ("Two earners", .339, .081), ("Education", .299, .049),
-           ("Married", .242, .042), ("Age", .060, .005), ("Family size", .045, .013)]
-chart("401k-balance", "After matching, the two groups look alike",
-      "Difference between households with and without a plan, in standard deviations",
-      key(("k-ring", "Before matching"), ("k-dot", "After matching"))
-      + "".join(row(n, '<span class="limit" style="left:14.3%"></span> ' + dot(b, .7, "d ring") + " " + dot(a, .7),
-                    f"{b:.2f} to {a:.2f}", "wide") for n, b, a in balance),
-      "The dashed line marks 0.1, a common limit for good balance. IRA is an individual retirement account. Matching can only balance what was measured.", "w")
+answers = [("Raw gap", 27372, 24075, 30668, "bad"), ("Adjusted", 15040, 11130, 18950, ""), ("Through the offer", 14787, 10143, 19432, "")]
+chart("401k-page", "Two strategies, one answer",
+      "Effect of joining a plan on net financial assets, for the households that joined",
+      "".join(row(n, interval(lo, hi, 32000) + " " + dot(e, 32000), usd(e), c) for n, e, lo, hi, c in answers),
+      "Lines are 95% intervals. \"Adjusted\" assumes no hidden savings motive. \"Through the offer\" allows one, but assumes that an offer "
+      "changes wealth only through joining.")
+
+chart("401k-single", "Certain on average, uncertain for one household",
+      "Effect of an offer on net financial assets",
+      row("Average household", span(8288, 6024, 10552, -65000, 95000), usd(8288))
+      + row("One typical household", span(None, -57955, 84882, -65000, 95000), "unknown", "grey"),
+      "Top: 95% interval of the average. Bottom: 90% interval for the effect on a single household, typically <span style=\"white-space:nowrap\">\u2212$57'955</span> to $84'882. "
+      "The dashed line marks zero.")
 
 # Claims networks ------------------------------------------------------------
 mix = [("Glass", 36.0, 17.3, 512), ("Body", 41.3, 40.0, 3766), ("Engine", 16.9, 24.9, 5148), ("Total loss", 5.8, 17.8, 22865)]
@@ -109,35 +120,77 @@ chart("steering-partners", "Adjusted ratios recover the true partner cost",
       svg, f"{len(partners)} partners that received steered claims. 1 means average for the partner type, and the dashed line marks a "
       "perfect estimate. Correlation with the true ratio is 0.996, against 0.11 for raw average cost.")
 
-# Claims process -------------------------------------------------------------
-deciles = [(15.16, 15.34), (7.68, 7.43), (6.00, 6.05), (4.99, 5.11), (4.58, 4.35), (3.80, 3.70), (2.94, 3.11), (2.33, 2.51), (1.87, 1.82), (.90, 1.01)]
-names = ["Highest risk", "2", "3", "4", "5", "6", "7", "8", "9", "Lowest risk"]
-chart("claims-deciles", "Predicted and actual claim rates agree in every group",
-      "135'603 test policies in ten equal groups, sorted by predicted risk",
-      key(("k-dot", "Actual claim rate"), ("k-ring", "Predicted after calibration"))
-      + "".join(row(n, dot(o, 16.5) + " " + dot(p, 16.5, "d ring"), pct(o)) for n, (o, p) in zip(names, deciles)),
-      "Values show the actual rate. The average is 5.0%, so the highest group claims three times as often.")
+effects = [("All claims", 5.9, 4.7, 7.2, -.5, 12.4, 5.0), ("Glass", 15.7, 14.7, 16.8, 6.9, 24.6, 15.2), ("Body", 8.5, 7.6, 9.5, 3.1, 14.0, 7.6),
+           ("Engine", 5.9, 4.4, 7.3, .2, 11.6, 5.7), ("Total loss", 3.5, .9, 6.1, -11.4, 18.4, 2.1)]
+chart("steering", "Clear for these partners, open for a new network",
+      "Estimated saving in repair cost, with two 95% intervals",
+      key(("k-bar", "These partners"), ("k-bar k-grey", "Any such network"))
+      + "".join(row(n, span(e, lo, hi, -14, 26), pct(e), "pair") + row('<span class="vh">Any such network</span>', span(None, a, b, -14, 26), "", "grey")
+                for n, e, lo, hi, a, b, _ in effects),
+      "Synthetic data. The dashed line marks no saving. The simulation has 5.0% for all claims, 15.2% for glass, 7.6% for body, 5.7% for engine and 2.1% for total loss built in.")
 
-cost = [("Constant median", 1281, "grey"), ("CatBoost (log)", 1339, ""), ("Gamma GLM", 1910, ""), ("CatBoost", 1958, "")]
-chart("claims-severity", "No cost model beats a constant guess",
-      "Mean absolute error of the predicted cost per claim, lower is better",
-      "".join(row(n, bar(v, 2100), "€" + usd(v)[1:], c) for n, v, c in cost),
-      "4'989 test claims. (log) means trained on the logarithm of cost. The two best rows predict the typical claim and miss the large ones: "
-      "they add up to only 59% and 49% of the total cost.")
+capacity = [("None", 151, 21, 281, 71), ("25% more", 439, 308, 570, 407), ("50% more", 546, 407, 685, 567), ("Twice as many", 667, 519, 815, 785)]
+chart("steering-choice", "Good partners need room for more claims",
+      "Extra saving per year from choosing the partner by cost, by spare capacity",
+      key(("k-dot", "Estimate from later claims"), ("k-ring", "True value in the simulation"))
+      + "".join(row(n, interval(lo, hi, 850) + " " + dot(e, 850) + " " + dot(t, 850, "d ring"), f"CHF {e}k") for n, e, lo, hi, t in capacity),
+      "Lines are 95% intervals. Partners were rated on claims of 2021 and 2022, the rule was tested on 2023 and 2024. "
+      "Region, repair time and satisfaction must not get worse.")
+
+# Claims process -------------------------------------------------------------
+chart("claims-block", "Every policy at the start of the file has a claim",
+      "Share of policies with a claim",
+      row("First 9'387", bar(100, 100), "100%", "bad") + row("&hellip; with an amount", bar(3.1, 100), "3.1%") + row("All others", bar(3.7, 100), "3.7%"),
+      "678'013 policies. In the first block, almost no claim has an amount in the cost table. The block was removed.")
+
+deciles = [(2.93, 2.80), (3.83, 3.80), (4.40, 4.45), (4.92, 4.96), (5.47, 5.27), (6.10, 5.93), (6.89, 6.91), (8.09, 8.15), (10.49, 10.43), (20.77, 21.23)][::-1]
+names = ["Highest risk", "2", "3", "4", "5", "6", "7", "8", "9", "Lowest risk"]
+chart("claims-deciles", "Predicted and actual claims agree in every group",
+      "Claims per 100 policy years, ten groups of equal size, sorted by predicted risk",
+      key(("k-dot", "Actual"), ("k-ring", "Predicted"))
+      + "".join(row(n, dot(o, 23) + " " + dot(p, 23, "d ring"), f"{o:.1f}") for n, (p, o) in zip(names, deciles)),
+      "LightGBM, tested on policies that the model has not seen. The average is 7.4 claims per 100 policy years.")
+
+explained = [("Linear GLM", 4.1, 3.9, 4.3), ("Spline GLM", 4.9, 4.6, 5.1), ("Neural network", 5.3, 5.1, 5.6), ("LightGBM", 6.5, 6.2, 6.7)]
+chart("claims-models", "Boosting sees more, chance sees most",
+      "Share of the differences in claim frequency that a model explains",
+      "".join(row(n, interval(lo, hi, 8) + " " + dot(e, 8), pct(e)) for n, e, lo, hi in explained),
+      "Share of Poisson deviance with 95% intervals. The rest is mostly chance. The neural network starts from the spline GLM.")
+
+chart("claims-severity", "A few claims carry the cost",
+      "Share of all claims and share of the total cost",
+      key(("k-bar", "Share of cost"), ("k-bar k-grey", "Share of claims"))
+      + "".join(row(n, bar(c, 45), pct(c), "pair") + row('<span class="vh">Share of claims</span>', bar(k, 45), pct(k), "grey")
+                for n, c, k in [("Four fixed amounts", 21.1, 40.8), ("Largest 1%", 38.1, 1.0)]),
+      "26'137 claims. Four amounts between €1'128 and €1'204 look like flat rates. The most expensive claim alone is 6.9% of the cost.")
 
 # Churn ----------------------------------------------------------------------
-tenure = [("0 to 1 months", 72.9, 39.4), ("2 to 6", 23.5, 3.5), ("7 to 12", 10.1, 4.2), ("13 to 18", 12.3, 3.9), ("19 and more", 7.2, 2.5)]
+tenure = [("0 to 1 months", 69.4, 36.8), ("2 to 6", 20.0, 2.8), ("7 to 12", 9.0, 4.9), ("13 to 18", 14.5, 4.4), ("19 and more", 6.8, 2.0)]
 chart("churn-tenure", "New customers with a complaint leave most",
       "Share of customers who left, by months since joining",
       key(("k-bar", "Complained last month"), ("k-bar k-grey", "No complaint"))
       + "".join(row(n, bar(c, 80), pct(c), "pair") + row('<span class="vh">No complaint</span>', bar(o, 80), pct(o), "grey") for n, c, o in tenure),
-      "Observed rates, before any model. 5'366 customers with known tenure, at least 213 in each group.")
+      "Observed rates, before any model. 2'305 customers with known tenure, at least 100 in each group.")
 
-models = [("CatBoost", .983), ("XGBoost", .982), ("Random forest", .973), ("Logistic", .679)]
-chart("churn-models", "Tree models clearly beat logistic regression",
-      "PR-AUC on 1'126 test customers, higher is better",
-      "".join(row(n, '<span class="limit" style="left:16.9%"></span> ' + bar(v, 1), f"{v:.3f}") for n, v in models),
-      "PR-AUC summarises precision and recall for the customers who left. The dashed line marks 0.169, the score of random guessing.")
+leak = [("Published data", .971, "bad"), ("Exact copies out", .956, "bad"), ("Split by customer", .921, ""), ("One row each", .918, "")]
+chart("churn-leak", "Hidden copies made the model look better",
+      "PR-AUC of the same model, validated in four ways",
+      "".join(row(n, dot(v - .85, .15), f"{v:.3f}", c) for n, v, c in leak),
+      "The scale runs from 0.85 to 1. In the first two rows, copies of test customers are part of the training data.")
+
+models = [("Random forest", .912, .886, .938), ("XGBoost", .900, .870, .931), ("CatBoost", .899, .857, .940), ("TabPFN v2", .892, .862, .921),
+          ("Spline logistic", .752, .714, .791), ("Logistic", .691, .655, .727)]
+chart("churn-models", "Four models tie, logistic regression falls behind",
+      "PR-AUC in repeated cross-validation, higher is better",
+      "".join(row(n, '<span class="limit" style="left:16.6%"></span> ' + interval(lo, hi, 1) + " " + dot(v, 1), f"{v:.3f}") for n, v, lo, hi in models),
+      "Lines are 95% intervals. The dashed line marks 0.166, the score of random guessing. TabPFN is a pre-trained neural network for small tables.")
+
+uplift = [("Contacted first", 6.5, 3.9), ("Second fifth", 7.6, 5.2), ("Third fifth", 5.7, 4.2), ("Fourth fifth", 1.0, 4.5), ("Contacted last", 1.8, 4.9)]
+chart("churn-uplift", "A risk score does not find those who react",
+      "Extra visits per 100 customers, caused by an e-mail",
+      key(("k-bar", "Ranked by predicted effect"), ("k-bar k-grey", "Ranked by risk"))
+      + "".join(row(n, bar(u, 8.5), f"{u:.1f}", "pair") + row('<span class="vh">Ranked by risk</span>', bar(r, 8.5), f"{r:.1f}", "grey") for n, u, r in uplift),
+      "Hillstrom data: a randomised test with 42'693 customers of another shop. The average is 4.5 extra visits.")
 
 # Public transport (data engineering). Figures: measured runs of the pipeline, see the page for dates.
 match = [("All 9 digits", 19.0, "grey"), ("First 7 digits", 99.3, "")]
@@ -326,34 +379,35 @@ def approach(name, title, sub, stages):
         f'<ol class="stages">{items}</ol></figure>\n', encoding="utf-8")
 
 
-approach("401k", "Three routes to one question",
-         "Each route rests on different assumptions, so agreement between them adds confidence", [
-             [("Data", "9'915 households", "Plan, savings, income and family", "")],
-             [("Baseline", "Raw comparison", "Mixes the plan with income", "raw")],
-             [("Route 1", "Compare like with like", "Regression, matching, weighting", ""),
-              ("Route 2", "Model both sides", "Doubly robust, Double ML", "focal"),
-              ("Route 3", "Use an instrument", "Does the employer offer a plan?", "")],
-             [("Stress test", "Look for weak spots", "Could a hidden factor explain the effect?", "")]])
-approach("networks", "Methods tested against a known truth",
+approach("401k", "Two questions, one set of models",
+         "Every estimate uses the same models, so differences come from the question", [
+             [("Data", "9'915 households", "Offer, plan, savings, income and family", "")],
+             [("Question 1", "Effect of the offer", "What a company or a government decides", "focal"),
+              ("Question 2", "Effect of joining", "A choice of the household", "")],
+             [("Who gains", "Rank and measure", "On separate halves of the data", ""),
+              ("One household", "Conformal intervals", "What can be said about a single case?", "")],
+             [("Stress test", "Look for weak spots", "How strong must a hidden factor be?", "")]])
+approach("networks", "From a fair comparison to a decision",
          "The simulation knows the real effects, so every estimate can be checked", [
              [("Simulation", "10'000 claims", "60 partners with built-in effects", "")],
-             [("Partners", "Expected cost", "Gamma regression for the claim mix", ""),
-              ("Steering", "Who is steered?", "Model of steering and model of cost", "")],
-             [("Partners", "Adjusted ratio", "Partial pooling for small partners", ""),
-              ("Steering", "Adjusted effect", "Doubly robust, causal forest", "")],
-             [("Check", "Compare with the truth", "Do the estimates match the built-in effects?", "focal")]])
-approach("claims", "How a score becomes a probability",
-         "Calibration and testing use policies that the model was not trained on", [
-             [("Data", "678'013 policies", "About 5% have a claim", "")],
-             [("Rank", "Three models", "Logistic regression, random forest, CatBoost", "")],
-             [("Calibrate", "Four methods", "Turn scores into claim rates on a held-out split", "focal")],
-             [("Test", "135'603 policies", "Do predicted and actual rates agree?", "")]])
-approach("churn", "Three data splits, one fair comparison",
-         "All four models use the same split. Repeated records weaken the separation, see Limits", [
-             [("Data", "5'630 customers", "16.8% of them left", "")],
-             [("70%: train", "Four models", "One shared pipeline, tuned with cross-validation", "")],
-             [("10%: calibrate", "Adjust the scores", "Beta or sigmoid calibration", "")],
-             [("20%: test", "Score and explain", "PR-AUC, threshold and SHAP values", "focal")]])
+             [("Partners", "Fair comparison", "Same type of claim, ranks with uncertainty", ""),
+              ("Steering", "Adjusted effect", "Doubly robust, two kinds of intervals", "")],
+             [("Decision", "Which partner?", "Lowest cost within the capacity limits", "focal")],
+             [("Check", "500 networks", "How often do the intervals hold?", "")]])
+approach("claims", "From repaired data to a premium",
+         "All models are tested on policies that they have not seen", [
+             [("Data", "678'013 policies", "Two tables that do not agree", "")],
+             [("Repair", "Fix the labels", "Only claims with an amount count", "focal")],
+             [("How often", "Claim frequency", "GLM, boosting and a neural network", ""),
+              ("How expensive", "Claim cost", "Fixed amounts, ordinary and large claims", "")],
+             [("Result", "Pure premium", "Does each group pay for itself?", "")]])
+approach("churn", "Three questions, three datasets",
+         "One table cannot answer everything, so each question uses data that can", [
+             [("Repair", "One row per customer", "Half of the rows are hidden copies", "focal")],
+             [("Who", "Who leaves?", "Six models, 25 test folds each", ""),
+              ("Whom", "Who reacts?", "A randomised e-mail test", ""),
+              ("When", "When is the next order?", "Two years of orders", "")],
+             [("Decision", "Whom to contact", "Threshold from cost and benefit", "")]])
 
 
 # Mini charts for the home page cards ---------------------------------------------------------
@@ -363,11 +417,10 @@ def mini(name, rows, top, caption=""):
     (ROOT / "includes" / f"chart-mini-{name}.html").write_text((f'<p class="l mini">{caption}</p>' if caption else "") + f'<div class="bars mini">{body}</div>\n', encoding="utf-8")
 
 
-mini("401k", [("Raw gap", 27372, usd(27372), "x"), ("Adjusted", 11238, usd(11238), "")], 27372)
-mini("steering", [("Raw saving", 44.2, "44.2%", "x"), ("Adjusted", 6.0, "6.0%", "")], 44.2)
-mini("claims", [("Before", 38.4, "38 points", "x"), ("Calibrated", .05, "0.05 points", "")], 38.4)
-mini("churn", [("Complained", 72.9, "72.9%", ""), ("No complaint", 39.4, "39.4%", "g")], 72.9,
-     "Share of new customers who left")
+mini("401k", [("Raw gap", 19559, usd(19559), "x"), ("Adjusted", 8288, usd(8288), "")], 19559)
+mini("steering", [("Raw saving", 44.2, "44.2%", "x"), ("Adjusted", 5.9, "5.9%", "")], 44.2)
+mini("claims", [("Riskiest tenth", 21.2, "21.2", ""), ("Safest tenth", 2.8, "2.8", "g")], 21.2, "Actual claims per 100 policy years, by predicted risk")
+mini("churn", [("Hidden copies", .971, "0.971", "x"), ("One row each", .918, "0.918", "")], 1, "Score of the same model (PR-AUC)")
 
 shown = {t: rate(h for h in hours if h[1] == t) for t in range(5, 24)}
 low = min(shown, key=shown.get)

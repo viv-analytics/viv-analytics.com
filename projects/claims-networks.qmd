@@ -1,6 +1,6 @@
 ---
 title: "Does steering claims to partners save money?"
-description: "Fair benchmarking and causal steering effects in motor claims, in R and Quarto."
+description: "Causal effect of steering and the choice of the partner in motor claims."
 include-in-header: ../includes/ld/claims-networks.html
 ---
 
@@ -11,7 +11,7 @@ include-in-header: ../includes/ld/claims-networks.html
 
 ## Question
 
-Insurers steer claims to partner companies to save money. Which partners are really expensive once claim mix is considered, and does steering lower cost?
+Insurers steer claims to partner companies to save money. Does steering lower cost, and which partner should get which claim?
 
 {{< include /includes/chart-steering-mix.html >}}
 
@@ -21,32 +21,37 @@ Glass claims are cheap and often steered. Total losses are expensive and rarely 
 
 The project simulates 10\'000 motor claims and 60 partners with known effects, so the methods can be checked against the truth.
 
-- **Partner comparison:** a Gamma regression predicts what each claim should cost given its type, vehicle, severity and region. Partial pooling pulls partners with few claims towards the average.
-- **Steering effect:** doubly robust estimation combines a model of who is steered with a model of cost. A causal forest looks for differences between claims.
+- **Partner comparison:** a hierarchical model compares partners on the same type of claim and shows how certain each rank is.
+- **Steering effect:** doubly robust estimation combines a model of who is steered with a model of cost. Both use boosted trees and predict claims that they have not seen.
+- **Partner choice:** an optimisation assigns claims to the cheapest suitable partner, within capacity limits. It learns on the first two years and is tested on the last two. Conformal prediction adds a cost range for each single claim.
 
 {{< include /includes/diagram-networks.html >}}
 
 ## Results
 
-Steered claims look 44.2% cheaper in the raw data. After adjustment, the estimate falls to 6.0% (95% interval 4.7% to 7.2%). It ranges from 15.9% for glass to 3.5% for total loss, and every interval contains the effect built into the simulation.
+Steered claims look 44.2% cheaper in the raw data. After adjustment, 5.9% remain. How certain this is depends on the question. For these partners, the interval is 4.7% to 7.2%. For a new network of the same kind it includes zero, because 45 partners with claims are a small sample.
 
 {{< include /includes/chart-steering.html >}}
 
-The same idea makes the partner comparison fair. Raw average cost mostly shows which claim types a partner handles. The adjusted ratio shows how expensive the partner is for the same work.
+The average hides large differences. 28% of the steered claims go to a partner that costs more than no steering.
 
 {{< include /includes/chart-steering-partners.html >}}
 
+Steering saves CHF 387\'000 a year in the simulation. If every partner can take 25% more claims, choosing the partner by cost saves another CHF 407\'000. Without spare capacity it is only CHF 71\'000.
+
+{{< include /includes/chart-steering-choice.html >}}
+
 ## What this means in practice
 
-- **A raw comparison would overstate the savings about seven times,** 44.2% against 6.0%.
-- **Percentages can mislead.** Glass has the highest rate, but 15.9% of an average glass claim is only about CHF 80. For a body claim, 8.6% is about CHF 320.
-- **Judge partners by the adjusted ratio.** Average cost punishes those who take on the difficult claims.
+- **Ask which partner, not only whether to steer.** The choice can be worth as much as steering itself.
+- **Capacity is the bottleneck.** Room at the good partners is worth more than a better model.
+- **Percentages can mislead.** Glass has the highest rate but saves only CHF 89 per claim. A body claim saves CHF 309.
 
 ## Limits
 
 - All data is synthetic. The results say nothing about any real insurer or partner, including my employer.
-- The adjustment works this well because the simulation contains no hidden factors. Real claims would have some.
-- The project's composite partner score does not track true partner cost. The case-mix adjusted cost ratio does.
+- The simulation contains no hidden factors. In a test with a hidden factor that shifts cost by 10%, the 95% interval contained the truth in only 3% of 500 simulated networks. With real claims, an experiment would be needed.
+- The rule assumes that a partner with more claims stays as cheap as before.
 
 [View the code](https://github.com/viv-analytics/portfolio__ml_claims_networks){.go} [Next project: Can you trust a predicted claim risk?](claims-process.qmd){.next}
 :::
